@@ -6,7 +6,7 @@ package view;
 
 /**
  *
- * @author Raphael
+ * @author CremerAlbiero
  */
 public class TelaAdm extends javax.swing.JFrame {
 
@@ -75,7 +75,7 @@ public class TelaAdm extends javax.swing.JFrame {
         jMenuOrcamentos.setFont(new java.awt.Font("Calibri", 0, 18)); // NOI18N
 
         jMenuItemListaOrcamentos.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagens/orcamento.png"))); // NOI18N
-        jMenuItemListaOrcamentos.setText("Lista Orcamentos");
+        jMenuItemListaOrcamentos.setText("Gerenciar Orcamentos");
         jMenuOrcamentos.add(jMenuItemListaOrcamentos);
 
         jMenuBarAdministracao.add(jMenuOrcamentos);
