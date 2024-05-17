@@ -4,9 +4,17 @@
  */
 package view;
 
+import javax.swing.JOptionPane;
+
+import controller.OrcamentoController;
+import model.Cliente;
+import model.Servico;
+import model.Usuario;
+import model.enums.TipoServico;
+
 /**
  *
- * @author Raphael
+ * @author CremerAlbiero
  */
 public class CadastroOrcamento extends javax.swing.JFrame {
 
@@ -57,7 +65,12 @@ public class CadastroOrcamento extends javax.swing.JFrame {
 
         jComboBoxTipoServ.setBackground(new java.awt.Color(153, 153, 255));
         jComboBoxTipoServ.setFont(new java.awt.Font("Calibri", 0, 14)); // NOI18N
-        jComboBoxTipoServ.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Adaptação de Site", "Criação de Site", "Consultoria" }));
+        jComboBoxTipoServ.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Adaptação de Site", "Desenvolvimento de Site", "Consultoria" }));
+        jComboBoxTipoServ.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jComboBoxTipoServActionPerformed(evt);
+            }
+        });
 
         jLabel4.setFont(new java.awt.Font("Calibri", 0, 18)); // NOI18N
         jLabel4.setText("Descreva com mais detalhes sua real necessidade:");
@@ -156,6 +169,11 @@ public class CadastroOrcamento extends javax.swing.JFrame {
         jButtonSalvar2.setFont(new java.awt.Font("Calibri", 1, 18)); // NOI18N
         jButtonSalvar2.setForeground(new java.awt.Color(255, 255, 255));
         jButtonSalvar2.setText("Salvar");
+        jButtonSalvar2.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jButtonSalvar2ActionPerformed(evt);
+            }
+        });
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
@@ -200,8 +218,46 @@ public class CadastroOrcamento extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void jTextFieldValorCalculadoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jTextFieldValorCalculadoActionPerformed
-        // TODO add your handling code here:
+        
     }//GEN-LAST:event_jTextFieldValorCalculadoActionPerformed
+
+    private void jButtonSalvar2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButtonSalvar2ActionPerformed
+        OrcamentoController controller = new OrcamentoController();
+        String tipo = (String) jComboBoxTipoServ.getSelectedItem();
+        TipoServico tipoServ = controller.getTipoSelecionado(tipo);
+        String descricao = jTextAreaDescricao.getText();
+        Usuario user = new Cliente();
+        boolean sucesso;
+        
+        try {
+        	sucesso = controller.gerarOrcamento(user, tipoServ, descricao);
+        	
+        	if (sucesso==true) {
+        		JOptionPane.showMessageDialog(null, "Orçamento Cadastrado com sucesso.");
+        		
+        	}
+        	else {
+        		if (descricao.isEmpty()) {
+        			JOptionPane.showMessageDialog(null, "Informe os detalhes na descrição");
+        		}
+        		JOptionPane.showMessageDialog(null, "Os campos não foram preenchidos corretamente.");
+        	}
+        	
+        } catch(Exception erro) {
+        	JOptionPane.showMessageDialog(null, "Erro: " + erro.getCause());
+        }
+        
+    }//GEN-LAST:event_jButtonSalvar2ActionPerformed
+
+    private void jComboBoxTipoServActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jComboBoxTipoServActionPerformed
+        OrcamentoController controller = new OrcamentoController();
+        String tipo = (String) jComboBoxTipoServ.getSelectedItem();
+        TipoServico tipoServ = controller.getTipoSelecionado(tipo);
+        
+        Double valorServico = Servico.getValor(tipoServ);
+        jTextFieldValorCalculado.setText(String.format("%.2f", valorServico));
+}
+//GEN-LAST:event_jComboBoxTipoServActionPerformed
 
     /**
      * @param args the command line arguments

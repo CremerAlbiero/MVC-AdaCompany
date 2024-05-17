@@ -6,7 +6,7 @@ package view;
 
 /**
  *
- * @author Raphael
+ * @author CremerAlbiero
  */
 public class GerenciarOrcamentos extends javax.swing.JFrame {
 

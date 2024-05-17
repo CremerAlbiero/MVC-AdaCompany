@@ -6,7 +6,11 @@ import java.util.List;
 public final class Cliente extends Usuario {
 	private Integer CNPJ;
 	private List<Orcamento> listaOrcamentos = new ArrayList<>();
-
+	
+	public Cliente() {
+		//teste em orcamento. remover depois construtor vazio.
+	}
+	
 	public Cliente(String nomeCompleto, Integer ID, String email, String senha, Integer telefone) {
 		super(nomeCompleto, ID, email, senha, telefone);
 	}

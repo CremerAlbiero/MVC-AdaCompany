@@ -6,39 +6,65 @@ public abstract class Usuario {
 	protected String email;
 	protected String senha;
 	protected Integer telefone;
+	protected boolean acessoBloqueado;
+	protected static Usuario usuarioLogado; // Referência ao usuário logado p instanciar em orcamento.
 	
+	
+	public Usuario() {
+		this.ID = null;
+		//apenas para teste em orcamento
+	}
+
 	public Usuario(String nomeCompleto, Integer ID, String email, String senha, Integer telefone) {
-		super();
 		this.nomeCompleto = nomeCompleto;
 		this.ID = ID;
 		this.email = email;
 		this.senha = senha;
 		this.telefone = telefone;
 	}
+	
 
-	private boolean validaLogin(String email, String senha) {
+	private boolean validaLogin(String email, String senha) {// autenticar
 		return email.equals(this.email) && senha.equals(this.senha);
 	}
-	
-	public void realizarLogin(String email, String senha) {
-		validaLogin(senha, senha);
+
+	public static void realizarLogin(String email, String senha) {
+		for (Usuario usuario : BancoDeDados.getUsuarios()) {
+			if (usuario.validaLogin(email, senha)) {
+				usuarioLogado = usuario;
+				return;
+			}
+		}
+		usuarioLogado = null; // Se não encontrar nenhum usuário no BD.
 	}
 	
+	public static Usuario getUsuarioLogado() {
+		return usuarioLogado;
+	}
+
+	public static void logout() {
+		usuarioLogado = null;
+	}
+
 	private void cadastrar() {
 		
 	}
-	
-	private void bloquearAcesso() {
+
+	public void bloquearAcesso() {
+		this.acessoBloqueado = true;
 	}
 	
+	public void desbloquearAcesso() {
+		this.acessoBloqueado = false;
+	}
+
 	public void recuperarSenha() {
 	}
-	
-	
-	
+
 	public abstract void editarPerfil(Usuario user);
 
-
+	
+	
 	// ===== getters setters =====
 	public String getNomeCompleto() {
 		return nomeCompleto;
@@ -75,5 +101,5 @@ public abstract class Usuario {
 	public Integer getID() {
 		return ID;
 	}
-	
+
 }

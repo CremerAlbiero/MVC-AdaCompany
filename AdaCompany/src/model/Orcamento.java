@@ -4,19 +4,23 @@ import model.enums.StatusOrcamento;
 import model.enums.TipoServico;
 
 public class Orcamento {
-	private Cliente usuario;
+	private Usuario usuario;
 	private double valor;
 	private TipoServico tipoServico;
 	private String descricao;
 	private StatusOrcamento status;
-
-	public Orcamento() {
-		// TODO Auto-generated constructor stub
+	
+	
+	public Orcamento(Usuario usuario, TipoServico tipo, String descricao) {
+		this.usuario = usuario;
+		this.valor = Servico.getValor(tipo);
+		this.tipoServico = tipo;
+		this.descricao = descricao;
+		this.status = StatusOrcamento.ANALISE;
 	}
-	
-	
+
 	// ==== getters setters ====
-	public Cliente getUsuario() {
+	public Usuario getUsuario() {
 		return usuario;
 	}
 
@@ -53,8 +57,9 @@ public class Orcamento {
 	}
 	
 	
-	
-	
+	public void gerarOrcamento(Orcamento orc) {
+		//passar para DAO
+	}
         
         
 

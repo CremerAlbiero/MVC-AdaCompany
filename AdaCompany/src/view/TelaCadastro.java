@@ -6,7 +6,7 @@ package view;
 
 /**
  *
- * @author Raphael
+ * @author CremerAlbiero
  */
 public class TelaCadastro extends javax.swing.JFrame {
 

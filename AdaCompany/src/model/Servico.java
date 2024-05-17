@@ -5,10 +5,9 @@ import model.enums.TipoServico;
 public class Servico {
 	private TipoServico tipo;
 	private String nome;
-	private Double valor;
+	private static Double valor;
 	
 	public Servico(TipoServico tipo, String nome, Double valor) {
-		super();
 		this.tipo = tipo;
 		this.nome = nome;
 		this.valor = valor;
@@ -41,8 +40,13 @@ public class Servico {
 		this.nome = nome;
 	}
 
-	public Double getValor() {
-		return valor;
+	public static Double getValor(TipoServico tipo) {
+		if (tipo.equals(TipoServico.ADAPTACAO))
+			return 5000.00;
+		else if (tipo.equals(TipoServico.DESENVOLVIMENTO))
+			return 7000.00;
+		else
+			return 4000.00;
 	}
 
 	public void setValor(Double valor) {
@@ -51,7 +55,4 @@ public class Servico {
 	
 	
 	
-	
-	
-
 }
