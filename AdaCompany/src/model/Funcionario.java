@@ -82,5 +82,17 @@ public class Funcionario extends Usuario implements Administracao {
 		
 	}
 
+	@Override
+	public void editarOrcamento() {
+		// TODO Auto-generated method stub
+		
+	}
+
+	@Override
+	public void editarPerfil(Usuario user) {
+		// TODO Auto-generated method stub
+		
+	}
+
 
 }
