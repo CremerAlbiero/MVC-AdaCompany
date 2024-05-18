@@ -13,17 +13,6 @@ public class Funcionario extends Usuario implements Administracao {
 		this.cargo = cargo;
 	}
 	
-    public void tornarFuncionario(Cliente cliente, String cargo, String senhaGenerica) {//novo metodo
-        Funcionario novoFuncionario = new Funcionario(
-            cliente.getNomeCompleto(),
-            cliente.getID(),
-            cliente.getEmail(),
-            senhaGenerica,
-            cliente.getTelefone(),
-            cargo
-        );
-    }
-	
     @Override
 	public void cadastraAdmin() {
 		

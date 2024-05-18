@@ -46,8 +46,8 @@ public abstract class Usuario {
 		usuarioLogado = null;
 	}
 
-	private void cadastrar() {
-		
+	public void cadastrar(Usuario user) {
+		//salvar no BD
 	}
 
 	public void bloquearAcesso() {

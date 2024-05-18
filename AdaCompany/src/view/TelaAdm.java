@@ -4,6 +4,8 @@
  */
 package view;
 
+import java.awt.Color;
+
 /**
  *
  * @author CremerAlbiero
@@ -15,6 +17,7 @@ public class TelaAdm extends javax.swing.JFrame {
      */
     public TelaAdm() {
         initComponents();
+        getContentPane().setBackground(Color.decode("#0F1035"));
     }
 
     /**

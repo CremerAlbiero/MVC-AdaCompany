@@ -4,6 +4,10 @@
  */
 package view;
 
+import javax.swing.JOptionPane;
+
+import controller.CadastroController;
+
 /**
  *
  * @author CremerAlbiero
@@ -35,13 +39,12 @@ public class TelaCadastro extends javax.swing.JFrame {
         jLabelSenha = new javax.swing.JLabel();
         jTextFieldEmail = new javax.swing.JTextField();
         jTextFieldNome = new javax.swing.JTextField();
-        jTextFieldSenha = new javax.swing.JTextField();
         jButtonLimpar = new javax.swing.JButton();
-        jButtonCancelar = new javax.swing.JButton();
         jButtonCadastrar2 = new javax.swing.JButton();
-        jLabelCargo = new javax.swing.JLabel();
-        jComboBoxCargos = new javax.swing.JComboBox<>();
+        jLabelTipo = new javax.swing.JLabel();
         jFormattedTextFieldTelefone = new javax.swing.JFormattedTextField();
+        jFormattedTextCNPJ = new javax.swing.JFormattedTextField();
+        jPasswordField = new javax.swing.JPasswordField();
 
         jTextField1.setText("jTextField1");
 
@@ -54,7 +57,7 @@ public class TelaCadastro extends javax.swing.JFrame {
         jLabelTitulo.setBackground(new java.awt.Color(0, 0, 0));
         jLabelTitulo.setFont(new java.awt.Font("Calibri", 1, 36)); // NOI18N
         jLabelTitulo.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagens/editarPerfil.png"))); // NOI18N
-        jLabelTitulo.setText("Cadastro de Usuário");
+        jLabelTitulo.setText("Cadastro de Cliente");
 
         jPanelCadastroUsuario.setBackground(new java.awt.Color(153, 153, 153));
         jPanelCadastroUsuario.setPreferredSize(new java.awt.Dimension(780, 400));
@@ -77,17 +80,13 @@ public class TelaCadastro extends javax.swing.JFrame {
         jLabelSenha.setText("Senha");
 
         jTextFieldEmail.setFont(new java.awt.Font("Calibri", 0, 12)); // NOI18N
-        jTextFieldEmail.setToolTipText("example@outlook.com");
+        jTextFieldEmail.setToolTipText("Digite seu nome completo.");
         jTextFieldEmail.setMinimumSize(new java.awt.Dimension(64, 25));
+        jTextFieldEmail.setPreferredSize(new java.awt.Dimension(64, 25));
 
         jTextFieldNome.setFont(new java.awt.Font("Calibri", 0, 12)); // NOI18N
-        jTextFieldNome.setToolTipText("Digite seu nome completo.");
-        jTextFieldNome.setMinimumSize(new java.awt.Dimension(64, 25));
+        jTextFieldNome.setToolTipText("");
         jTextFieldNome.setPreferredSize(new java.awt.Dimension(64, 25));
-
-        jTextFieldSenha.setFont(new java.awt.Font("Calibri", 0, 12)); // NOI18N
-        jTextFieldSenha.setToolTipText("");
-        jTextFieldSenha.setPreferredSize(new java.awt.Dimension(64, 25));
 
         jButtonLimpar.setFont(new java.awt.Font("Calibri", 0, 24)); // NOI18N
         jButtonLimpar.setText("Limpar");
@@ -96,16 +95,6 @@ public class TelaCadastro extends javax.swing.JFrame {
         jButtonLimpar.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 jButtonLimparActionPerformed(evt);
-            }
-        });
-
-        jButtonCancelar.setFont(new java.awt.Font("Calibri", 0, 24)); // NOI18N
-        jButtonCancelar.setText("Cancelar");
-        jButtonCancelar.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
-        jButtonCancelar.setHorizontalTextPosition(javax.swing.SwingConstants.CENTER);
-        jButtonCancelar.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jButtonCancelarActionPerformed(evt);
             }
         });
 
@@ -119,16 +108,9 @@ public class TelaCadastro extends javax.swing.JFrame {
             }
         });
 
-        jLabelCargo.setFont(new java.awt.Font("Calibri", 0, 20)); // NOI18N
-        jLabelCargo.setForeground(new java.awt.Color(255, 255, 255));
-        jLabelCargo.setText("Cargo");
-
-        jComboBoxCargos.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Administrador", "Desenvolvedor Web", "Vendedor" }));
-        jComboBoxCargos.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jComboBoxCargosActionPerformed(evt);
-            }
-        });
+        jLabelTipo.setFont(new java.awt.Font("Calibri", 0, 20)); // NOI18N
+        jLabelTipo.setForeground(new java.awt.Color(255, 255, 255));
+        jLabelTipo.setText("CNPJ");
 
         try {
             jFormattedTextFieldTelefone.setFormatterFactory(new javax.swing.text.DefaultFormatterFactory(new javax.swing.text.MaskFormatter("(##) #####-####")));
@@ -136,6 +118,14 @@ public class TelaCadastro extends javax.swing.JFrame {
             ex.printStackTrace();
         }
         jFormattedTextFieldTelefone.setFont(new java.awt.Font("Calibri", 0, 12)); // NOI18N
+
+        try {
+            jFormattedTextCNPJ.setFormatterFactory(new javax.swing.text.DefaultFormatterFactory(new javax.swing.text.MaskFormatter("##.###.###/####-##     ")));
+        } catch (java.text.ParseException ex) {
+            ex.printStackTrace();
+        }
+
+        jPasswordField.setText("jPasswordField1");
 
         javax.swing.GroupLayout jPanelCadastroUsuarioLayout = new javax.swing.GroupLayout(jPanelCadastroUsuario);
         jPanelCadastroUsuario.setLayout(jPanelCadastroUsuarioLayout);
@@ -149,27 +139,25 @@ public class TelaCadastro extends javax.swing.JFrame {
                         .addComponent(jButtonCadastrar2, javax.swing.GroupLayout.PREFERRED_SIZE, 101, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addGap(68, 68, 68)
                         .addComponent(jButtonLimpar, javax.swing.GroupLayout.PREFERRED_SIZE, 101, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(73, 73, 73)
-                        .addComponent(jButtonCancelar)
                         .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                     .addGroup(jPanelCadastroUsuarioLayout.createSequentialGroup()
                         .addGroup(jPanelCadastroUsuarioLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
                             .addGroup(jPanelCadastroUsuarioLayout.createSequentialGroup()
                                 .addComponent(jLabelNome1)
                                 .addGap(61, 61, 61)
-                                .addComponent(jTextFieldSenha, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                                .addComponent(jTextFieldNome, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                             .addGroup(jPanelCadastroUsuarioLayout.createSequentialGroup()
                                 .addGroup(jPanelCadastroUsuarioLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                                     .addComponent(jLabelTelefone)
                                     .addComponent(jLabelSenha)
                                     .addComponent(jLabelEmail)
-                                    .addComponent(jLabelCargo))
+                                    .addComponent(jLabelTipo))
                                 .addGap(130, 130, 130)
-                                .addGroup(jPanelCadastroUsuarioLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                    .addComponent(jComboBoxCargos, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                    .addComponent(jTextFieldEmail, javax.swing.GroupLayout.PREFERRED_SIZE, 526, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                    .addComponent(jTextFieldNome, javax.swing.GroupLayout.PREFERRED_SIZE, 526, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                    .addComponent(jFormattedTextFieldTelefone, javax.swing.GroupLayout.PREFERRED_SIZE, 526, javax.swing.GroupLayout.PREFERRED_SIZE))))
+                                .addGroup(jPanelCadastroUsuarioLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                                    .addComponent(jTextFieldEmail, javax.swing.GroupLayout.DEFAULT_SIZE, 526, Short.MAX_VALUE)
+                                    .addComponent(jFormattedTextFieldTelefone, javax.swing.GroupLayout.DEFAULT_SIZE, 526, Short.MAX_VALUE)
+                                    .addComponent(jFormattedTextCNPJ)
+                                    .addComponent(jPasswordField))))
                         .addContainerGap(64, Short.MAX_VALUE))))
         );
         jPanelCadastroUsuarioLayout.setVerticalGroup(
@@ -177,29 +165,28 @@ public class TelaCadastro extends javax.swing.JFrame {
             .addGroup(jPanelCadastroUsuarioLayout.createSequentialGroup()
                 .addContainerGap()
                 .addGroup(jPanelCadastroUsuarioLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jTextFieldSenha, javax.swing.GroupLayout.PREFERRED_SIZE, 27, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jTextFieldNome, javax.swing.GroupLayout.PREFERRED_SIZE, 27, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(jLabelNome1, javax.swing.GroupLayout.DEFAULT_SIZE, 48, Short.MAX_VALUE))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addGroup(jPanelCadastroUsuarioLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabelEmail, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addComponent(jTextFieldNome, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 27, Short.MAX_VALUE)
+                    .addComponent(jTextFieldEmail, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 28, Short.MAX_VALUE)
                 .addGroup(jPanelCadastroUsuarioLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabelSenha)
-                    .addComponent(jTextFieldEmail, javax.swing.GroupLayout.PREFERRED_SIZE, 25, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(jPasswordField, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(18, 18, 18)
                 .addGroup(jPanelCadastroUsuarioLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabelTelefone)
                     .addComponent(jFormattedTextFieldTelefone, javax.swing.GroupLayout.PREFERRED_SIZE, 27, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(26, 26, 26)
                 .addGroup(jPanelCadastroUsuarioLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jComboBoxCargos, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jLabelCargo))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 84, Short.MAX_VALUE)
+                    .addComponent(jLabelTipo)
+                    .addComponent(jFormattedTextCNPJ, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 83, Short.MAX_VALUE)
                 .addGroup(jPanelCadastroUsuarioLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jButtonCadastrar2, javax.swing.GroupLayout.PREFERRED_SIZE, 50, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jButtonLimpar, javax.swing.GroupLayout.PREFERRED_SIZE, 50, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jButtonCancelar, javax.swing.GroupLayout.PREFERRED_SIZE, 50, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(jButtonLimpar, javax.swing.GroupLayout.PREFERRED_SIZE, 50, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(45, 45, 45))
         );
 
@@ -210,17 +197,16 @@ public class TelaCadastro extends javax.swing.JFrame {
             .addGroup(layout.createSequentialGroup()
                 .addComponent(jPanelCadastroUsuario, javax.swing.GroupLayout.DEFAULT_SIZE, 799, Short.MAX_VALUE)
                 .addContainerGap())
-            .addGroup(layout.createSequentialGroup()
-                .addGap(191, 191, 191)
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                .addGap(0, 0, Short.MAX_VALUE)
                 .addComponent(jLabelTitulo, javax.swing.GroupLayout.PREFERRED_SIZE, 409, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addGap(182, 182, 182))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
-                .addContainerGap()
                 .addComponent(jLabelTitulo)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addGap(12, 12, 12)
                 .addComponent(jPanelCadastroUsuario, javax.swing.GroupLayout.PREFERRED_SIZE, 421, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap(621, Short.MAX_VALUE))
         );
@@ -233,17 +219,33 @@ public class TelaCadastro extends javax.swing.JFrame {
         // TODO add your handling code here:
     }//GEN-LAST:event_jButtonLimparActionPerformed
 
-    private void jButtonCancelarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButtonCancelarActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_jButtonCancelarActionPerformed
-
     private void jButtonCadastrar2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButtonCadastrar2ActionPerformed
-        // TODO add your handling code here:
+        Integer CNPJ = Integer.parseInt(jFormattedTextCNPJ.getText());
+        String nome = jTextFieldEmail.getText();
+        Integer ID = 1;
+        String email = jTextFieldEmail.getText();
+        String senha = jPasswordField.getText();
+        Integer telefone = (Integer) jFormattedTextFieldTelefone.getValue();
+        boolean sucesso;
+        
+        try {
+        	CadastroController controller = new CadastroController();
+        	sucesso = controller.cadastrarUsuario(CNPJ, nome, ID, email, senha, telefone);
+        	
+        	if (sucesso == true) {
+        		JOptionPane.showMessageDialog(null, "O cadastro foi realizado com sucesso.");
+        		this.jButtonLimparActionPerformed(evt);
+        	}
+        	else {
+        		JOptionPane.showMessageDialog(null, "Dados insuficientes ou inválidos.");
+        	}
+        	
+        } catch(Exception e) {
+        	JOptionPane.showMessageDialog(null, e.getMessage());
+        }
+        
+           
     }//GEN-LAST:event_jButtonCadastrar2ActionPerformed
-
-    private void jComboBoxCargosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jComboBoxCargosActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_jComboBoxCargosActionPerformed
 
     /**
      * @param args the command line arguments
@@ -282,20 +284,19 @@ public class TelaCadastro extends javax.swing.JFrame {
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton jButtonCadastrar2;
-    private javax.swing.JButton jButtonCancelar;
     private javax.swing.JButton jButtonLimpar;
-    private javax.swing.JComboBox<String> jComboBoxCargos;
+    private javax.swing.JFormattedTextField jFormattedTextCNPJ;
     private javax.swing.JFormattedTextField jFormattedTextFieldTelefone;
-    private javax.swing.JLabel jLabelCargo;
     private javax.swing.JLabel jLabelEmail;
     private javax.swing.JLabel jLabelNome1;
     private javax.swing.JLabel jLabelSenha;
     private javax.swing.JLabel jLabelTelefone;
+    private javax.swing.JLabel jLabelTipo;
     private javax.swing.JLabel jLabelTitulo;
     private javax.swing.JPanel jPanelCadastroUsuario;
+    private javax.swing.JPasswordField jPasswordField;
     private javax.swing.JTextField jTextField1;
     private javax.swing.JTextField jTextFieldEmail;
     private javax.swing.JTextField jTextFieldNome;
-    private javax.swing.JTextField jTextFieldSenha;
     // End of variables declaration//GEN-END:variables
 }

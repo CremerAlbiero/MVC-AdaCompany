@@ -7,6 +7,7 @@ import model.enums.TipoServico;
 
 public class OrcamentoController {
 	
+	public OrcamentoController() {}
 	
 	public boolean gerarOrcamento(Usuario user, TipoServico tipoServico, String descricao) {
 		if (user != null && tipoServico != null && !descricao.isEmpty()) {

@@ -11,13 +11,13 @@ public final class Cliente extends Usuario {
 		//teste em orcamento. remover depois construtor vazio.
 	}
 	
-	public Cliente(String nomeCompleto, Integer ID, String email, String senha, Integer telefone) {
+	public Cliente(Integer CNPJ, String nomeCompleto, Integer ID, String email, String senha, Integer telefone) {
 		super(nomeCompleto, ID, email, senha, telefone);
+		this.CNPJ = CNPJ;
 	}
 
 	@Override
 	public void editarPerfil(Usuario usuario) {
-		
 		
 	}
 
@@ -28,7 +28,5 @@ public final class Cliente extends Usuario {
 	public void setCNPJ(Integer cNPJ) {
 		CNPJ = cNPJ;
 	}
-
-	
 
 }

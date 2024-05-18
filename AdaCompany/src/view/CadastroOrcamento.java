@@ -234,7 +234,6 @@ public class CadastroOrcamento extends javax.swing.JFrame {
         	
         	if (sucesso==true) {
         		JOptionPane.showMessageDialog(null, "Orçamento Cadastrado com sucesso.");
-        		
         	}
         	else {
         		if (descricao.isEmpty()) {

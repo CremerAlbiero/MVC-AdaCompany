@@ -1,0 +1,30 @@
+package controller;
+
+import model.Cliente;
+import model.Funcionario;
+import model.Usuario;
+
+public class CadastroController {
+	public CadastroController() {}
+	
+	public boolean cadastrarUsuario(Integer CNPJ, String nome, Integer ID, String email, String senha, Integer telefone) {
+		if (nome != null && email.contains("@") && senha != null && senha.length()>5 && telefone != null) {
+			Usuario user = new Cliente(CNPJ, nome, ID, email, senha, telefone);
+			user.cadastrar(user);//BD ou arquivo.
+			return true;
+		}
+		return false;
+	}
+	
+	public boolean cadastrarAdmin(String cargo, String nome, Integer ID, String email, String senha, Integer telefone) {
+		if (nome != null && email.contains("@") && senha != null && senha.length()>5 && telefone != null) {
+			Usuario user = new Funcionario(nome, ID, email, senha, telefone, cargo);
+			user.cadastrar(user); //BD ou arquivo.
+			return true;
+		}
+		return false;
+	}
+	
+	
+  
+}
