@@ -1,8 +1,14 @@
 package model;
 
+import java.io.Serializable;
+
 import model.enums.TipoServico;
 
-public class Servico {
+public class Servico implements Serializable {
+	/**
+	 * 
+	 */
+	private static final long serialVersionUID = 1L;
 	private TipoServico tipo;
 	private String nome;
 	private static Double valor;

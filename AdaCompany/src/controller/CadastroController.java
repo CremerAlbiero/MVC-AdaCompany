@@ -18,7 +18,7 @@ public class CadastroController {
 	
 	public boolean cadastrarAdmin(String cargo, String nome, Integer ID, String email, String senha, String telefone) {
 		if (nome != null && email.contains("@") && senha != null && senha.length()>5 && telefone != null && cargo.length() > 2) {
-			Usuario user = new Funcionario(nome, ID, email, senha, telefone, cargo);
+			Usuario user = new Funcionario(nome, email, ID, senha, telefone, cargo);
 			user.cadastrar(user); //BD ou arquivo.
 			return true;
 		}

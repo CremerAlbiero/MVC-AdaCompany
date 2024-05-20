@@ -1,6 +1,12 @@
 package model;
 
-public abstract class Usuario {
+import java.io.Serializable;
+
+public abstract class Usuario implements Serializable {
+	/**
+	 * 
+	 */
+	private static final long serialVersionUID = 1L;
 	protected String nomeCompleto;
 	protected final Integer ID;
 	protected String email;
@@ -28,12 +34,11 @@ public abstract class Usuario {
 		return email.equals(this.email) && senha.equals(this.senha);
 	}
 
-	public static void realizarLogin(String email, String senha) {
-		for (Usuario usuario : BancoDeDados.getUsuarios()) {
-			if (usuario.validaLogin(email, senha)) {
-				usuarioLogado = usuario;
-				return;
-			}
+	public void realizarLogin(String email, String senha) {
+		Usuario usuario = this;
+		if (usuario.validaLogin(email, senha)) {
+			usuarioLogado = usuario;
+			return;
 		}
 		usuarioLogado = null; // Se não encontrar nenhum usuário no BD.
 	}

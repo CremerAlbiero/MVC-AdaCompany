@@ -17,12 +17,13 @@ import model.enums.TipoServico;
  * @author CremerAlbiero
  */
 public class CadastroOrcamento extends javax.swing.JFrame {
+	private Usuario usuarioLogado;
 
     /**
      * Creates new form CadastroOrcamento
      */
     public CadastroOrcamento() {
-        initComponents();
+		initComponents();
     }
 
     /**

@@ -6,9 +6,13 @@ import model.enums.StatusOrcamento;
 import model.enums.TipoServico;
 
 public class Funcionario extends Usuario implements Administracao {
+	/**
+	 * 
+	 */
+	private static final long serialVersionUID = 1L;
 	String cargo;
 	
-	public Funcionario(String nomeCompleto, Integer ID, String email, String senha, String telefone, String cargo) {
+	public Funcionario(String nomeCompleto, String email, Integer ID, String senha, String telefone, String cargo) {
 		super(nomeCompleto, ID, email, senha, telefone);
 		this.cargo = cargo;
 	}
@@ -82,6 +86,18 @@ public class Funcionario extends Usuario implements Administracao {
 		// TODO Auto-generated method stub
 		
 	}
+
+	public String getCargo() {
+		return cargo;
+	}
+
+	private void setCargo(String cargo) {
+		this.cargo = cargo;
+	}
+	
+	
+	
+	
 
 
 }

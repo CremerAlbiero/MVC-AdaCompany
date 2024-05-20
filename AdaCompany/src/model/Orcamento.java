@@ -1,9 +1,15 @@
 package model;
 
+import java.io.Serializable;
+
 import model.enums.StatusOrcamento;
 import model.enums.TipoServico;
 
-public class Orcamento {
+public class Orcamento implements Serializable {
+	/**
+	 * 
+	 */
+	private static final long serialVersionUID = 1L;
 	private Usuario usuario;
 	private double valor;
 	private TipoServico tipoServico;
@@ -60,7 +66,8 @@ public class Orcamento {
 	public void gerarOrcamento(Orcamento orc) {
 		//passar para DAO
 	}
+
         
-        
+    
 
 }
