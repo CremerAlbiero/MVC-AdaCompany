@@ -5,7 +5,7 @@ public abstract class Usuario {
 	protected final Integer ID;
 	protected String email;
 	protected String senha;
-	protected Integer telefone;
+	protected String telefone;
 	protected boolean acessoBloqueado;
 	protected static Usuario usuarioLogado; // Referência ao usuário logado p instanciar em orcamento.
 	
@@ -15,7 +15,7 @@ public abstract class Usuario {
 		//apenas para teste em orcamento
 	}
 
-	public Usuario(String nomeCompleto, Integer ID, String email, String senha, Integer telefone) {
+	public Usuario(String nomeCompleto, Integer ID, String email, String senha, String telefone) {
 		this.nomeCompleto = nomeCompleto;
 		this.ID = ID;
 		this.email = email;
@@ -90,11 +90,11 @@ public abstract class Usuario {
 		this.senha = senha;
 	}
 
-	public Integer getTelefone() {
+	public String getTelefone() {
 		return telefone;
 	}
 
-	public void setTelefone(Integer telefone) {
+	public void setTelefone(String telefone) {
 		this.telefone = telefone;
 	}
 

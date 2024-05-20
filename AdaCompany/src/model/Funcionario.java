@@ -8,7 +8,7 @@ import model.enums.TipoServico;
 public class Funcionario extends Usuario implements Administracao {
 	String cargo;
 	
-	public Funcionario(String nomeCompleto, Integer ID, String email, String senha, Integer telefone, String cargo) {
+	public Funcionario(String nomeCompleto, Integer ID, String email, String senha, String telefone, String cargo) {
 		super(nomeCompleto, ID, email, senha, telefone);
 		this.cargo = cargo;
 	}
