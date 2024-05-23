@@ -28,7 +28,7 @@ public abstract class Usuario implements Serializable {
 		this.senha = senha;
 		this.telefone = telefone;
 	}
-	
+	//metodos de login devem acessar BD. 
 
 	private boolean validaLogin(String email, String senha) {// autenticar
 		return email.equals(this.email) && senha.equals(this.senha);
@@ -44,7 +44,7 @@ public abstract class Usuario implements Serializable {
 	}
 	
 	public static Usuario getUsuarioLogado() {
-		return usuarioLogado;
+		return usuarioLogado; //mudar e criar classe Login.
 	}
 
 	public static void logout() {
@@ -104,7 +104,7 @@ public abstract class Usuario implements Serializable {
 	}
 
 	public Integer getID() {
-		return ID;
+		return 1; //teste conexao BD
 	}
 
 }

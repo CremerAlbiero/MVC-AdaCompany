@@ -17,7 +17,7 @@ import model.enums.TipoServico;
  * @author CremerAlbiero
  */
 public class CadastroOrcamento extends javax.swing.JFrame {
-	private Usuario usuarioLogado;
+	private Usuario usuarioLogado;//implementar lógica conforme orientação 20/05.
 
     /**
      * Creates new form CadastroOrcamento

@@ -48,7 +48,7 @@ public class Funcionario extends Usuario implements Administracao {
 		}
 		
 		else if (escolha == 2) {
-			Scanner sc = new Scanner(System.in);
+			Scanner sc = new Scanner(System.in); //exemplo apenas. O input será na view.
 			int escolhaT = sc.nextInt();
 			if (escolhaT == 1)
 				orc.setTipoServico(TipoServico.ADAPTACAO);

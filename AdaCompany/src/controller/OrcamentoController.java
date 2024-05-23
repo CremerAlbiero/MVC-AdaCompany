@@ -1,5 +1,6 @@
 package controller;
 
+import dao.exceptions.ExceptionDAO;
 import model.Cliente;
 import model.Orcamento;
 import model.Usuario;
@@ -9,7 +10,7 @@ public class OrcamentoController {
 	
 	public OrcamentoController() {}
 	
-	public boolean gerarOrcamento(Usuario user, TipoServico tipoServico, String descricao) {
+	public boolean gerarOrcamento(Usuario user, TipoServico tipoServico, String descricao) throws ExceptionDAO {
 		if (user != null && tipoServico != null && !descricao.isEmpty()) {
 			Orcamento orc = new Orcamento(user, tipoServico, descricao);
 			orc.gerarOrcamento(orc);
