@@ -41,25 +41,8 @@ public class Funcionario extends Usuario implements Administracao {
 
 
 	@Override
-	public void editarOrcamento(Orcamento orc, int escolha) {	
-		if (escolha == 1) {
-			double novoValor = 50.00;
-			orc.setValor(novoValor);
-		}
+	public void editarOrcamento(Orcamento orc, int escolha) {
 		
-		else if (escolha == 2) {
-			Scanner sc = new Scanner(System.in); //exemplo apenas. O input será na view.
-			int escolhaT = sc.nextInt();
-			if (escolhaT == 1)
-				orc.setTipoServico(TipoServico.ADAPTACAO);
-			else if (escolhaT == 2)
-				orc.setTipoServico(TipoServico.CONSULTORIA);
-			else if (escolhaT == 3)
-				orc.setTipoServico(TipoServico.DESENVOLVIMENTO);
-		}
-			
-		else if (escolha == 3)
-			alterarStatusOrcamento(orc, escolha);//escolha precisa de outro input getEscolha();
 	}
 
 	@Override

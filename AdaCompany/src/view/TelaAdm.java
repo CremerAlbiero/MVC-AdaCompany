@@ -4,6 +4,7 @@
  */
 package view;
 
+import java.awt.BorderLayout;
 import java.awt.Color;
 
 /**
@@ -17,7 +18,6 @@ public class TelaAdm extends javax.swing.JFrame {
      */
     public TelaAdm() {
         initComponents();
-        getContentPane().setBackground(Color.decode("#0F1035"));
     }
 
     /**
@@ -35,30 +35,41 @@ public class TelaAdm extends javax.swing.JFrame {
         jMenuGerenciarServicos = new javax.swing.JMenu();
         jMenuItemEditarServico = new javax.swing.JMenuItem();
         jMenuItemVisualizarServicos = new javax.swing.JMenuItem();
-        jMenuOrcamentos = new javax.swing.JMenu();
-        jMenuItemListaOrcamentos = new javax.swing.JMenuItem();
         jMenuUsuarios = new javax.swing.JMenu();
         jMenuItemUsuarios = new javax.swing.JMenuItem();
         jMenuItemCadastrarUsuario = new javax.swing.JMenuItem();
         jMenuItemEditarPerfil = new javax.swing.JMenuItem();
+        jMenuOrcamentos = new javax.swing.JMenu();
+        jMenuItemListaOrcamentos = new javax.swing.JMenuItem();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setTitle("Administracao");
 
+        jPanelTelaAdm.setBackground(new java.awt.Color(54, 84, 134));
         jPanelTelaAdm.setPreferredSize(new java.awt.Dimension(800, 600));
+
+        jLabelLogotipo.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagens/logotipo.png"))); // NOI18N
 
         javax.swing.GroupLayout jPanelTelaAdmLayout = new javax.swing.GroupLayout(jPanelTelaAdm);
         jPanelTelaAdm.setLayout(jPanelTelaAdmLayout);
         jPanelTelaAdmLayout.setHorizontalGroup(
             jPanelTelaAdmLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 800, Short.MAX_VALUE)
+            .addGroup(jPanelTelaAdmLayout.createSequentialGroup()
+                .addGap(244, 244, 244)
+                .addComponent(jLabelLogotipo)
+                .addContainerGap(254, Short.MAX_VALUE))
         );
         jPanelTelaAdmLayout.setVerticalGroup(
             jPanelTelaAdmLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 600, Short.MAX_VALUE)
+            .addGroup(jPanelTelaAdmLayout.createSequentialGroup()
+                .addGap(65, 65, 65)
+                .addComponent(jLabelLogotipo)
+                .addContainerGap(60, Short.MAX_VALUE))
         );
 
-        jLabelLogotipo.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagens/logotipo.png"))); // NOI18N
+        jMenuBarAdministracao.setBackground(new java.awt.Color(54, 84, 134));
+        jMenuBarAdministracao.setBorder(javax.swing.BorderFactory.createMatteBorder(1, 1, 1, 1, new java.awt.Color(236, 236, 236)));
+        jMenuBarAdministracao.setToolTipText("");
 
         jMenuGerenciarServicos.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagens/adm.png"))); // NOI18N
         jMenuGerenciarServicos.setText("Servicos");
@@ -66,6 +77,11 @@ public class TelaAdm extends javax.swing.JFrame {
 
         jMenuItemEditarServico.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagens/editar.png"))); // NOI18N
         jMenuItemEditarServico.setText("Editar Servicos");
+        jMenuItemEditarServico.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jMenuItemEditarServicoActionPerformed(evt);
+            }
+        });
         jMenuGerenciarServicos.add(jMenuItemEditarServico);
 
         jMenuItemVisualizarServicos.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagens/consultar.png"))); // NOI18N
@@ -73,15 +89,6 @@ public class TelaAdm extends javax.swing.JFrame {
         jMenuGerenciarServicos.add(jMenuItemVisualizarServicos);
 
         jMenuBarAdministracao.add(jMenuGerenciarServicos);
-
-        jMenuOrcamentos.setText("Orcamentos");
-        jMenuOrcamentos.setFont(new java.awt.Font("Calibri", 0, 18)); // NOI18N
-
-        jMenuItemListaOrcamentos.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagens/orcamento.png"))); // NOI18N
-        jMenuItemListaOrcamentos.setText("Gerenciar Orcamentos");
-        jMenuOrcamentos.add(jMenuItemListaOrcamentos);
-
-        jMenuBarAdministracao.add(jMenuOrcamentos);
 
         jMenuUsuarios.setText("Usuarios");
         jMenuUsuarios.setFont(new java.awt.Font("Calibri", 0, 18)); // NOI18N
@@ -92,6 +99,11 @@ public class TelaAdm extends javax.swing.JFrame {
 
         jMenuItemCadastrarUsuario.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagens/adicionar.png"))); // NOI18N
         jMenuItemCadastrarUsuario.setText("Cadastrar");
+        jMenuItemCadastrarUsuario.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jMenuItemCadastrarUsuarioActionPerformed(evt);
+            }
+        });
         jMenuUsuarios.add(jMenuItemCadastrarUsuario);
 
         jMenuItemEditarPerfil.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagens/editarPerfil.png"))); // NOI18N
@@ -99,6 +111,20 @@ public class TelaAdm extends javax.swing.JFrame {
         jMenuUsuarios.add(jMenuItemEditarPerfil);
 
         jMenuBarAdministracao.add(jMenuUsuarios);
+
+        jMenuOrcamentos.setText("Orcamentos");
+        jMenuOrcamentos.setFont(new java.awt.Font("Calibri", 0, 18)); // NOI18N
+
+        jMenuItemListaOrcamentos.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagens/orcamento.png"))); // NOI18N
+        jMenuItemListaOrcamentos.setText("Lista Orcamentos");
+        jMenuItemListaOrcamentos.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jMenuItemListaOrcamentosActionPerformed(evt);
+            }
+        });
+        jMenuOrcamentos.add(jMenuItemListaOrcamentos);
+
+        jMenuBarAdministracao.add(jMenuOrcamentos);
 
         setJMenuBar(jMenuBarAdministracao);
 
@@ -108,26 +134,34 @@ public class TelaAdm extends javax.swing.JFrame {
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addComponent(jPanelTelaAdm, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(347, 347, 347))
-            .addGroup(layout.createSequentialGroup()
-                .addGap(238, 238, 238)
-                .addComponent(jLabelLogotipo)
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addComponent(jPanelTelaAdm, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
-                .addGap(54, 54, 54)
-                .addComponent(jLabelLogotipo)
-                .addGap(39, 39, 39)
-                .addComponent(jPanelTelaAdm, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap()
+                .addComponent(jPanelTelaAdm, javax.swing.GroupLayout.PREFERRED_SIZE, 405, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
 
         pack();
         setLocationRelativeTo(null);
     }// </editor-fold>//GEN-END:initComponents
+
+    private void jMenuItemCadastrarUsuarioActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenuItemCadastrarUsuarioActionPerformed
+       TelaCadastro cadastro = new TelaCadastro();
+       cadastro.setVisible(true);
+    }//GEN-LAST:event_jMenuItemCadastrarUsuarioActionPerformed
+
+    private void jMenuItemListaOrcamentosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenuItemListaOrcamentosActionPerformed
+        GerenciarOrcamentos telaOrcamentos = new GerenciarOrcamentos();
+        telaOrcamentos.setVisible(true);
+    }//GEN-LAST:event_jMenuItemListaOrcamentosActionPerformed
+
+    private void jMenuItemEditarServicoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenuItemEditarServicoActionPerformed
+        GerenciarServicos telaServicos = new GerenciarServicos();
+        telaServicos.setVisible(true);
+    }//GEN-LAST:event_jMenuItemEditarServicoActionPerformed
 
     /**
      * @param args the command line arguments

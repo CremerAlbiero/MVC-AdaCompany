@@ -35,36 +35,67 @@ public class CadastroOrcamento extends javax.swing.JFrame {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
-        jLabelTiulo = new javax.swing.JLabel();
+        jLabelClickParaVisualizarOrcamentos = new javax.swing.JLabel();
+        jPanelContainer = new javax.swing.JPanel();
+        jPanelEsquerda = new javax.swing.JPanel();
+        jLabelFormulario = new javax.swing.JLabel();
+        jLabelLogotipo = new javax.swing.JLabel();
         jPanelFormulario = new javax.swing.JPanel();
         jLabelTipoServ = new javax.swing.JLabel();
         jComboBoxTipoServ = new javax.swing.JComboBox<>();
-        jLabel4 = new javax.swing.JLabel();
+        jLabelValor = new javax.swing.JLabel();
         jScrollPane1 = new javax.swing.JScrollPane();
         jTextAreaDescricao = new javax.swing.JTextArea();
         jLabel5 = new javax.swing.JLabel();
         jTextFieldValorCalculado = new javax.swing.JTextField();
         jLabelUnidMonetaria = new javax.swing.JLabel();
-        jPanelEsquerda = new javax.swing.JPanel();
-        jLabel2 = new javax.swing.JLabel();
-        jLabelLogotipo = new javax.swing.JLabel();
         jButtonLimpar = new javax.swing.JButton();
-        jButtonSalvar2 = new javax.swing.JButton();
-        jLabelClickParaVisualizarOrcamentos = new javax.swing.JLabel();
+        jButtonSalvar = new javax.swing.JButton();
+        jLabelTiulo = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
-        setPreferredSize(new java.awt.Dimension(600, 400));
 
-        jLabelTiulo.setFont(new java.awt.Font("Calibri", 1, 24)); // NOI18N
-        jLabelTiulo.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagens/orcamento.png"))); // NOI18N
-        jLabelTiulo.setText("Formulário de Orçamento");
+        jPanelContainer.setBackground(new java.awt.Color(236, 236, 236));
 
-        jPanelFormulario.setBackground(new java.awt.Color(255, 255, 255));
+        jPanelEsquerda.setBackground(new java.awt.Color(54, 84, 134));
+
+        jLabelFormulario.setFont(new java.awt.Font("Calibri", 0, 18)); // NOI18N
+        jLabelFormulario.setForeground(new java.awt.Color(255, 255, 255));
+        jLabelFormulario.setText("Formulário de Orçamento");
+
+        jLabelLogotipo.setBackground(new java.awt.Color(54, 84, 134));
+        jLabelLogotipo.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagens/logotipo.png"))); // NOI18N
+
+        javax.swing.GroupLayout jPanelEsquerdaLayout = new javax.swing.GroupLayout(jPanelEsquerda);
+        jPanelEsquerda.setLayout(jPanelEsquerdaLayout);
+        jPanelEsquerdaLayout.setHorizontalGroup(
+            jPanelEsquerdaLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanelEsquerdaLayout.createSequentialGroup()
+                .addGroup(jPanelEsquerdaLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(jPanelEsquerdaLayout.createSequentialGroup()
+                        .addGap(25, 25, 25)
+                        .addComponent(jLabelLogotipo))
+                    .addGroup(jPanelEsquerdaLayout.createSequentialGroup()
+                        .addGap(80, 80, 80)
+                        .addComponent(jLabelFormulario)))
+                .addContainerGap(42, Short.MAX_VALUE))
+        );
+        jPanelEsquerdaLayout.setVerticalGroup(
+            jPanelEsquerdaLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanelEsquerdaLayout.createSequentialGroup()
+                .addComponent(jLabelFormulario, javax.swing.GroupLayout.PREFERRED_SIZE, 69, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(45, 45, 45)
+                .addComponent(jLabelLogotipo, javax.swing.GroupLayout.PREFERRED_SIZE, 300, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(0, 59, Short.MAX_VALUE))
+        );
+
+        jPanelFormulario.setBackground(new java.awt.Color(54, 84, 134));
 
         jLabelTipoServ.setFont(new java.awt.Font("Calibri", 0, 18)); // NOI18N
+        jLabelTipoServ.setForeground(new java.awt.Color(255, 255, 255));
         jLabelTipoServ.setText("Selecione o Tipo de Serviço Desejado:");
 
-        jComboBoxTipoServ.setBackground(new java.awt.Color(153, 153, 255));
+        jComboBoxTipoServ.setBackground(new java.awt.Color(122, 122, 252));
         jComboBoxTipoServ.setFont(new java.awt.Font("Calibri", 0, 14)); // NOI18N
         jComboBoxTipoServ.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Adaptação de Site", "Desenvolvimento de Site", "Consultoria" }));
         jComboBoxTipoServ.addActionListener(new java.awt.event.ActionListener() {
@@ -73,15 +104,18 @@ public class CadastroOrcamento extends javax.swing.JFrame {
             }
         });
 
-        jLabel4.setFont(new java.awt.Font("Calibri", 0, 18)); // NOI18N
-        jLabel4.setText("Descreva com mais detalhes sua real necessidade:");
+        jLabelValor.setFont(new java.awt.Font("Calibri", 0, 18)); // NOI18N
+        jLabelValor.setForeground(new java.awt.Color(255, 255, 255));
+        jLabelValor.setText("Descreva com mais detalhes sua real necessidade:");
 
         jTextAreaDescricao.setColumns(20);
         jTextAreaDescricao.setRows(5);
         jScrollPane1.setViewportView(jTextAreaDescricao);
 
-        jLabel5.setFont(new java.awt.Font("Calibri", 0, 18)); // NOI18N
-        jLabel5.setText("Valor estimado (o valor pode ser alterado conforme necessidade e negociação):");
+        jLabel5.setBackground(new java.awt.Color(255, 255, 255));
+        jLabel5.setFont(new java.awt.Font("Calibri", 0, 20)); // NOI18N
+        jLabel5.setForeground(new java.awt.Color(255, 255, 255));
+        jLabel5.setText("Valor estimado (o valor pode ser alterado conforme a negociação).");
 
         jTextFieldValorCalculado.setBackground(new java.awt.Color(204, 204, 204));
         jTextFieldValorCalculado.addActionListener(new java.awt.event.ActionListener() {
@@ -90,27 +124,55 @@ public class CadastroOrcamento extends javax.swing.JFrame {
             }
         });
 
-        jLabelUnidMonetaria.setFont(new java.awt.Font("Calibri", 0, 14)); // NOI18N
+        jLabelUnidMonetaria.setFont(new java.awt.Font("Calibri", 1, 18)); // NOI18N
+        jLabelUnidMonetaria.setForeground(new java.awt.Color(255, 255, 255));
         jLabelUnidMonetaria.setText("R$");
+
+        jButtonLimpar.setBackground(new java.awt.Color(122, 122, 252));
+        jButtonLimpar.setFont(new java.awt.Font("Calibri", 1, 18)); // NOI18N
+        jButtonLimpar.setForeground(new java.awt.Color(255, 255, 255));
+        jButtonLimpar.setText("Limpar");
+        jButtonLimpar.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jButtonLimparActionPerformed(evt);
+            }
+        });
+
+        jButtonSalvar.setBackground(new java.awt.Color(122, 122, 252));
+        jButtonSalvar.setFont(new java.awt.Font("Calibri", 1, 18)); // NOI18N
+        jButtonSalvar.setForeground(new java.awt.Color(255, 255, 255));
+        jButtonSalvar.setText("Salvar");
+        jButtonSalvar.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jButtonSalvarActionPerformed(evt);
+            }
+        });
 
         javax.swing.GroupLayout jPanelFormularioLayout = new javax.swing.GroupLayout(jPanelFormulario);
         jPanelFormulario.setLayout(jPanelFormularioLayout);
         jPanelFormularioLayout.setHorizontalGroup(
             jPanelFormularioLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanelFormularioLayout.createSequentialGroup()
-                .addGap(16, 16, 16)
                 .addGroup(jPanelFormularioLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(jPanelFormularioLayout.createSequentialGroup()
-                        .addGap(6, 6, 6)
+                        .addGap(16, 16, 16)
+                        .addGroup(jPanelFormularioLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(jLabel5)
+                            .addComponent(jComboBoxTipoServ, javax.swing.GroupLayout.PREFERRED_SIZE, 197, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(jLabelTipoServ, javax.swing.GroupLayout.PREFERRED_SIZE, 301, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 539, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(jLabelValor, javax.swing.GroupLayout.PREFERRED_SIZE, 384, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                    .addGroup(jPanelFormularioLayout.createSequentialGroup()
+                        .addGap(17, 17, 17)
                         .addComponent(jLabelUnidMonetaria, javax.swing.GroupLayout.PREFERRED_SIZE, 54, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                        .addComponent(jTextFieldValorCalculado, javax.swing.GroupLayout.PREFERRED_SIZE, 121, javax.swing.GroupLayout.PREFERRED_SIZE))
-                    .addComponent(jComboBoxTipoServ, javax.swing.GroupLayout.PREFERRED_SIZE, 197, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jLabelTipoServ, javax.swing.GroupLayout.PREFERRED_SIZE, 301, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jLabel4, javax.swing.GroupLayout.PREFERRED_SIZE, 384, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 584, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jLabel5, javax.swing.GroupLayout.PREFERRED_SIZE, 594, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addContainerGap(350, Short.MAX_VALUE))
+                        .addGap(18, 18, 18)
+                        .addGroup(jPanelFormularioLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addGroup(jPanelFormularioLayout.createSequentialGroup()
+                                .addComponent(jButtonSalvar, javax.swing.GroupLayout.PREFERRED_SIZE, 108, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addGap(30, 30, 30)
+                                .addComponent(jButtonLimpar, javax.swing.GroupLayout.PREFERRED_SIZE, 108, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addComponent(jTextFieldValorCalculado, javax.swing.GroupLayout.PREFERRED_SIZE, 121, javax.swing.GroupLayout.PREFERRED_SIZE))))
+                .addContainerGap(132, Short.MAX_VALUE))
         );
         jPanelFormularioLayout.setVerticalGroup(
             jPanelFormularioLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -119,99 +181,68 @@ public class CadastroOrcamento extends javax.swing.JFrame {
                 .addComponent(jLabelTipoServ, javax.swing.GroupLayout.PREFERRED_SIZE, 28, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(jComboBoxTipoServ, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(26, 26, 26)
-                .addComponent(jLabel4, javax.swing.GroupLayout.PREFERRED_SIZE, 28, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(30, 30, 30)
+                .addComponent(jLabelValor, javax.swing.GroupLayout.PREFERRED_SIZE, 28, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 134, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(24, 24, 24)
-                .addComponent(jLabel5, javax.swing.GroupLayout.DEFAULT_SIZE, 104, Short.MAX_VALUE)
+                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 140, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(jLabel5, javax.swing.GroupLayout.PREFERRED_SIZE, 59, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(jPanelFormularioLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jLabelUnidMonetaria)
-                    .addComponent(jTextFieldValorCalculado, javax.swing.GroupLayout.PREFERRED_SIZE, 34, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(14, 14, 14))
+                    .addComponent(jTextFieldValorCalculado, javax.swing.GroupLayout.PREFERRED_SIZE, 34, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jLabelUnidMonetaria))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 38, Short.MAX_VALUE)
+                .addGroup(jPanelFormularioLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jButtonLimpar, javax.swing.GroupLayout.PREFERRED_SIZE, 39, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jButtonSalvar, javax.swing.GroupLayout.PREFERRED_SIZE, 39, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(9, 9, 9))
         );
 
-        jPanelEsquerda.setBackground(new java.awt.Color(122, 122, 252));
+        jLabelTiulo.setFont(new java.awt.Font("Calibri", 1, 24)); // NOI18N
+        jLabelTiulo.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagens/orcamento.png"))); // NOI18N
+        jLabelTiulo.setText("Cadastro de Orçamento");
 
-        jLabel2.setFont(new java.awt.Font("Calibri", 0, 18)); // NOI18N
-        jLabel2.setForeground(new java.awt.Color(255, 255, 255));
-        jLabel2.setText("Formulário de Orçamentos");
-
-        jLabelLogotipo.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagens/logotipo.png"))); // NOI18N
-
-        javax.swing.GroupLayout jPanelEsquerdaLayout = new javax.swing.GroupLayout(jPanelEsquerda);
-        jPanelEsquerda.setLayout(jPanelEsquerdaLayout);
-        jPanelEsquerdaLayout.setHorizontalGroup(
-            jPanelEsquerdaLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanelEsquerdaLayout.createSequentialGroup()
-                .addGap(54, 54, 54)
-                .addComponent(jLabel2)
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-            .addGroup(jPanelEsquerdaLayout.createSequentialGroup()
-                .addComponent(jLabelLogotipo)
-                .addGap(0, 12, Short.MAX_VALUE))
+        javax.swing.GroupLayout jPanelContainerLayout = new javax.swing.GroupLayout(jPanelContainer);
+        jPanelContainer.setLayout(jPanelContainerLayout);
+        jPanelContainerLayout.setHorizontalGroup(
+            jPanelContainerLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanelContainerLayout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(jPanelEsquerda, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addGroup(jPanelContainerLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(jLabelTiulo)
+                    .addComponent(jPanelFormulario, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addContainerGap(11, Short.MAX_VALUE))
         );
-        jPanelEsquerdaLayout.setVerticalGroup(
-            jPanelEsquerdaLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanelEsquerdaLayout.createSequentialGroup()
-                .addComponent(jLabel2, javax.swing.GroupLayout.PREFERRED_SIZE, 108, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jLabelLogotipo, javax.swing.GroupLayout.PREFERRED_SIZE, 266, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(0, 0, Short.MAX_VALUE))
+        jPanelContainerLayout.setVerticalGroup(
+            jPanelContainerLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanelContainerLayout.createSequentialGroup()
+                .addContainerGap(22, Short.MAX_VALUE)
+                .addComponent(jLabelTiulo)
+                .addGap(18, 18, 18)
+                .addGroup(jPanelContainerLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(jPanelFormulario, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jPanelEsquerda, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
         );
-
-        jButtonLimpar.setBackground(new java.awt.Color(122, 122, 252));
-        jButtonLimpar.setFont(new java.awt.Font("Calibri", 1, 18)); // NOI18N
-        jButtonLimpar.setForeground(new java.awt.Color(255, 255, 255));
-        jButtonLimpar.setText("Limpar");
-
-        jButtonSalvar2.setBackground(new java.awt.Color(122, 122, 252));
-        jButtonSalvar2.setFont(new java.awt.Font("Calibri", 1, 18)); // NOI18N
-        jButtonSalvar2.setForeground(new java.awt.Color(255, 255, 255));
-        jButtonSalvar2.setText("Salvar");
-        jButtonSalvar2.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jButtonSalvar2ActionPerformed(evt);
-            }
-        });
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(layout.createSequentialGroup()
-                        .addGap(127, 127, 127)
-                        .addComponent(jLabelTiulo))
-                    .addGroup(layout.createSequentialGroup()
-                        .addContainerGap()
-                        .addComponent(jPanelEsquerda, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(18, 18, 18)
-                        .addComponent(jPanelFormulario, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                    .addGroup(layout.createSequentialGroup()
-                        .addGap(391, 391, 391)
-                        .addComponent(jButtonSalvar2, javax.swing.GroupLayout.PREFERRED_SIZE, 108, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(35, 35, 35)
-                        .addComponent(jButtonLimpar, javax.swing.GroupLayout.PREFERRED_SIZE, 108, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(69, 69, 69)
-                        .addComponent(jLabelClickParaVisualizarOrcamentos, javax.swing.GroupLayout.PREFERRED_SIZE, 127, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addGap(711, 711, 711)
+                .addComponent(jLabelClickParaVisualizarOrcamentos, javax.swing.GroupLayout.PREFERRED_SIZE, 127, javax.swing.GroupLayout.PREFERRED_SIZE))
+            .addGroup(layout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(jPanelContainer, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
-                .addComponent(jLabelTiulo)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                    .addComponent(jPanelFormulario, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addComponent(jPanelEsquerda, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jButtonLimpar, javax.swing.GroupLayout.PREFERRED_SIZE, 39, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jButtonSalvar2, javax.swing.GroupLayout.PREFERRED_SIZE, 39, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jLabelClickParaVisualizarOrcamentos))
+                .addComponent(jPanelContainer, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(jLabelClickParaVisualizarOrcamentos)
                 .addContainerGap())
         );
 
@@ -222,32 +253,39 @@ public class CadastroOrcamento extends javax.swing.JFrame {
         
     }//GEN-LAST:event_jTextFieldValorCalculadoActionPerformed
 
-    private void jButtonSalvar2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButtonSalvar2ActionPerformed
-        OrcamentoController controller = new OrcamentoController();
-        String tipo = (String) jComboBoxTipoServ.getSelectedItem();
-        TipoServico tipoServ = controller.getTipoSelecionado(tipo);
-        String descricao = jTextAreaDescricao.getText();
-        Usuario user = new Cliente();
-        boolean sucesso;
+    private void jButtonSalvarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButtonSalvarActionPerformed
+        int resposta = JOptionPane.showConfirmDialog(rootPane, "Tem certeza?");
         
-        try {
-        	sucesso = controller.gerarOrcamento(user, tipoServ, descricao);
-        	
-        	if (sucesso==true) {
-        		JOptionPane.showMessageDialog(null, "Orçamento Cadastrado com sucesso.");
-        	}
-        	else {
-        		if (descricao.isEmpty()) {
-        			JOptionPane.showMessageDialog(null, "Informe os detalhes na descrição");
-        		}
-        		JOptionPane.showMessageDialog(null, "Os campos não foram preenchidos corretamente.");
-        	}
-        	
-        } catch(Exception erro) {
-        	JOptionPane.showMessageDialog(null, "Erro: " + erro.getCause());
+        if (resposta== JOptionPane.YES_OPTION) {
+            OrcamentoController controller = new OrcamentoController();
+            String tipo = (String) jComboBoxTipoServ.getSelectedItem();
+            TipoServico tipoServ = controller.getTipoSelecionado(tipo);
+            String descricao = jTextAreaDescricao.getText();
+            Usuario user = new Cliente();
+            boolean sucesso;
+
+            try {
+                    sucesso = controller.gerarOrcamento(user, tipoServ, descricao);
+
+                    if (sucesso==true) {
+                            JOptionPane.showMessageDialog(null, "Orçamento Cadastrado com sucesso.");
+                            jButtonLimparActionPerformed(evt);
+                    }
+                    else {
+                            if (descricao.isEmpty()) {
+                                    JOptionPane.showMessageDialog(null, "Informe os detalhes na descrição");
+                            }
+                            JOptionPane.showMessageDialog(null, "Os campos não foram preenchidos corretamente.");
+                    }
+
+            } catch(Exception erro) {
+                    JOptionPane.showMessageDialog(null, "Erro: " + erro.getCause());
+            }
         }
-        
-    }//GEN-LAST:event_jButtonSalvar2ActionPerformed
+        else {
+            //sistema n faz nada.
+        }
+    }//GEN-LAST:event_jButtonSalvarActionPerformed
 
     private void jComboBoxTipoServActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jComboBoxTipoServActionPerformed
         OrcamentoController controller = new OrcamentoController();
@@ -258,6 +296,13 @@ public class CadastroOrcamento extends javax.swing.JFrame {
         jTextFieldValorCalculado.setText(String.format("%.2f", valorServico));
 }
 //GEN-LAST:event_jComboBoxTipoServActionPerformed
+
+    private void jButtonLimparActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButtonLimparActionPerformed
+
+        jComboBoxTipoServ.setSelectedIndex(0); 
+        jTextAreaDescricao.setText("");
+        jTextFieldValorCalculado.setText("");
+    }//GEN-LAST:event_jButtonLimparActionPerformed
 
     /**
      * @param args the command line arguments
@@ -296,16 +341,17 @@ public class CadastroOrcamento extends javax.swing.JFrame {
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton jButtonLimpar;
-    private javax.swing.JButton jButtonSalvar2;
+    private javax.swing.JButton jButtonSalvar;
     private javax.swing.JComboBox<String> jComboBoxTipoServ;
-    private javax.swing.JLabel jLabel2;
-    private javax.swing.JLabel jLabel4;
     private javax.swing.JLabel jLabel5;
     private javax.swing.JLabel jLabelClickParaVisualizarOrcamentos;
+    private javax.swing.JLabel jLabelFormulario;
     private javax.swing.JLabel jLabelLogotipo;
     private javax.swing.JLabel jLabelTipoServ;
     private javax.swing.JLabel jLabelTiulo;
     private javax.swing.JLabel jLabelUnidMonetaria;
+    private javax.swing.JLabel jLabelValor;
+    private javax.swing.JPanel jPanelContainer;
     private javax.swing.JPanel jPanelEsquerda;
     private javax.swing.JPanel jPanelFormulario;
     private javax.swing.JScrollPane jScrollPane1;

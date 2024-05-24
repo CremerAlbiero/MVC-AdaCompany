@@ -39,8 +39,8 @@ public class ViewLogin extends javax.swing.JFrame {
         jLabelSenha = new javax.swing.JLabel();
         jPasswordField1 = new javax.swing.JPasswordField();
         jButton1 = new javax.swing.JButton();
-        jLabelCadastrar = new javax.swing.JLabel();
         jLabel5 = new javax.swing.JLabel();
+        jButtonCadastrar = new javax.swing.JButton();
 
         jLabel1.setText("jLabel1");
 
@@ -71,14 +71,22 @@ public class ViewLogin extends javax.swing.JFrame {
         jButton1.setFont(new java.awt.Font("Calibri", 0, 18)); // NOI18N
         jButton1.setForeground(new java.awt.Color(255, 255, 255));
         jButton1.setText("Entrar");
-
-        jLabelCadastrar.setFont(new java.awt.Font("Calibri", 1, 14)); // NOI18N
-        jLabelCadastrar.setForeground(new java.awt.Color(27, 26, 85));
-        jLabelCadastrar.setText("Clique aqui");
-        jLabelCadastrar.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        jButton1.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
 
         jLabel5.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         jLabel5.setText("para se cadastrar.");
+
+        jButtonCadastrar.setBackground(new java.awt.Color(236, 236, 236));
+        jButtonCadastrar.setFont(new java.awt.Font("Calibri", 1, 14)); // NOI18N
+        jButtonCadastrar.setForeground(new java.awt.Color(27, 26, 85));
+        jButtonCadastrar.setText("Clique aqui");
+        jButtonCadastrar.setBorder(null);
+        jButtonCadastrar.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        jButtonCadastrar.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jButtonCadastrarActionPerformed(evt);
+            }
+        });
 
         javax.swing.GroupLayout jPanelLoginFormLayout = new javax.swing.GroupLayout(jPanelLoginForm);
         jPanelLoginForm.setLayout(jPanelLoginFormLayout);
@@ -87,27 +95,29 @@ public class ViewLogin extends javax.swing.JFrame {
             .addGroup(jPanelLoginFormLayout.createSequentialGroup()
                 .addGroup(jPanelLoginFormLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(jPanelLoginFormLayout.createSequentialGroup()
-                        .addGap(151, 151, 151)
-                        .addComponent(jLabelTitulo))
-                    .addGroup(jPanelLoginFormLayout.createSequentialGroup()
                         .addGap(25, 25, 25)
-                        .addComponent(jLabelEmail))
-                    .addGroup(jPanelLoginFormLayout.createSequentialGroup()
-                        .addGap(25, 25, 25)
-                        .addComponent(jTextFieldEmail, javax.swing.GroupLayout.PREFERRED_SIZE, 255, javax.swing.GroupLayout.PREFERRED_SIZE))
-                    .addGroup(jPanelLoginFormLayout.createSequentialGroup()
-                        .addGap(25, 25, 25)
-                        .addComponent(jLabelSenha))
-                    .addGroup(jPanelLoginFormLayout.createSequentialGroup()
-                        .addGap(25, 25, 25)
-                        .addGroup(jPanelLoginFormLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                            .addGroup(jPanelLoginFormLayout.createSequentialGroup()
-                                .addComponent(jButton1, javax.swing.GroupLayout.PREFERRED_SIZE, 95, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addGap(99, 99, 99)
-                                .addComponent(jLabelCadastrar))
-                            .addComponent(jPasswordField1, javax.swing.GroupLayout.PREFERRED_SIZE, 255, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addComponent(jButton1, javax.swing.GroupLayout.PREFERRED_SIZE, 95, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 114, Short.MAX_VALUE)
+                        .addComponent(jButtonCadastrar)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(jLabel5)))
+                        .addComponent(jLabel5))
+                    .addGroup(jPanelLoginFormLayout.createSequentialGroup()
+                        .addGroup(jPanelLoginFormLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addGroup(jPanelLoginFormLayout.createSequentialGroup()
+                                .addGap(151, 151, 151)
+                                .addComponent(jLabelTitulo))
+                            .addGroup(jPanelLoginFormLayout.createSequentialGroup()
+                                .addGap(25, 25, 25)
+                                .addComponent(jLabelEmail))
+                            .addGroup(jPanelLoginFormLayout.createSequentialGroup()
+                                .addGap(25, 25, 25)
+                                .addComponent(jTextFieldEmail, javax.swing.GroupLayout.PREFERRED_SIZE, 255, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addGroup(jPanelLoginFormLayout.createSequentialGroup()
+                                .addGap(25, 25, 25)
+                                .addGroup(jPanelLoginFormLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                    .addComponent(jPasswordField1, javax.swing.GroupLayout.PREFERRED_SIZE, 255, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addComponent(jLabelSenha))))
+                        .addGap(0, 0, Short.MAX_VALUE)))
                 .addContainerGap(31, Short.MAX_VALUE))
         );
         jPanelLoginFormLayout.setVerticalGroup(
@@ -121,17 +131,18 @@ public class ViewLogin extends javax.swing.JFrame {
                 .addComponent(jTextFieldEmail, javax.swing.GroupLayout.PREFERRED_SIZE, 34, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(18, 18, 18)
                 .addComponent(jLabelSenha)
-                .addGap(6, 6, 6)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(jPasswordField1, javax.swing.GroupLayout.PREFERRED_SIZE, 38, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(101, 101, 101)
                 .addGroup(jPanelLoginFormLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(jButton1, javax.swing.GroupLayout.PREFERRED_SIZE, 35, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addGroup(jPanelLoginFormLayout.createSequentialGroup()
-                        .addGap(22, 22, 22)
+                        .addGap(101, 101, 101)
+                        .addComponent(jButton1, javax.swing.GroupLayout.PREFERRED_SIZE, 35, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGroup(jPanelLoginFormLayout.createSequentialGroup()
+                        .addGap(119, 119, 119)
                         .addGroup(jPanelLoginFormLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                             .addComponent(jLabel5)
-                            .addComponent(jLabelCadastrar, javax.swing.GroupLayout.PREFERRED_SIZE, 23, javax.swing.GroupLayout.PREFERRED_SIZE))))
-                .addGap(3, 3, 3))
+                            .addComponent(jButtonCadastrar))))
+                .addContainerGap(65, Short.MAX_VALUE))
         );
 
         javax.swing.GroupLayout jPanelContainerLayout = new javax.swing.GroupLayout(jPanelContainer);
@@ -141,14 +152,14 @@ public class ViewLogin extends javax.swing.JFrame {
             .addGroup(jPanelContainerLayout.createSequentialGroup()
                 .addGap(59, 59, 59)
                 .addComponent(jPanelLoginForm, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(56, Short.MAX_VALUE))
+                .addContainerGap(41, Short.MAX_VALUE))
         );
         jPanelContainerLayout.setVerticalGroup(
             jPanelContainerLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanelContainerLayout.createSequentialGroup()
                 .addGap(34, 34, 34)
                 .addComponent(jPanelLoginForm, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(34, Short.MAX_VALUE))
+                .addContainerGap(66, Short.MAX_VALUE))
         );
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
@@ -166,6 +177,11 @@ public class ViewLogin extends javax.swing.JFrame {
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
+
+    private void jButtonCadastrarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButtonCadastrarActionPerformed
+        TelaCadastro cadastro = new TelaCadastro();
+        cadastro.setVisible(true);
+    }//GEN-LAST:event_jButtonCadastrarActionPerformed
 
     /**
      * @param args the command line arguments
@@ -205,11 +221,11 @@ public class ViewLogin extends javax.swing.JFrame {
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton jButton1;
+    private javax.swing.JButton jButtonCadastrar;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;
     private javax.swing.JLabel jLabel5;
-    private javax.swing.JLabel jLabelCadastrar;
     private javax.swing.JLabel jLabelEmail;
     private javax.swing.JLabel jLabelSenha;
     private javax.swing.JLabel jLabelTitulo;

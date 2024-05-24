@@ -59,6 +59,4 @@ public class Servico implements Serializable {
 		this.valor = valor;
 	}
 	
-	
-	
 }
