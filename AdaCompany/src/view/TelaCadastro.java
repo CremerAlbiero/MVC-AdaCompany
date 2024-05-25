@@ -296,7 +296,7 @@ public class TelaCadastro extends javax.swing.JFrame {
     private void jButtonCadastrar2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButtonCadastrar2ActionPerformed
     
         String CNPJ = jFormattedTextCNPJ.getText().replaceAll("[^0-9]", "");
-        String nome = jTextFieldEmail.getText();
+        String nome = jTextFieldNome.getText();
         Integer ID = 1;
         String email = jTextFieldEmail.getText();
         String senha = jPasswordField.getText();

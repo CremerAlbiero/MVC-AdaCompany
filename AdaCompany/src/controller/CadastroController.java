@@ -1,5 +1,6 @@
 package controller;
 
+import dao.exceptions.ExceptionDAO;
 import model.Cliente;
 import model.Funcionario;
 import model.Usuario;
@@ -7,7 +8,7 @@ import model.Usuario;
 public class CadastroController {
 	public CadastroController() {}
 	
-	public boolean cadastrarUsuario(String CNPJ, String nome, Integer ID, String email, String senha, String telefone) {
+	public boolean cadastrarUsuario(String CNPJ, String nome, Integer ID, String email, String senha, String telefone) throws ExceptionDAO {
 		if (nome != null && email.contains("@") && senha != null && senha.length()>5 && telefone != null) {
 			Usuario user = new Cliente(CNPJ, nome, ID, email, senha, telefone);
 			user.cadastrar(user);//BD ou arquivo.
@@ -16,8 +17,9 @@ public class CadastroController {
 		return false;
 	}
 	
-	public boolean cadastrarAdmin(String cargo, String nome, Integer ID, String email, String senha, String telefone) {
+	public boolean cadastrarAdmin(String cargo, String nome, Integer ID, String email, String senha, String telefone) throws ExceptionDAO {
 		if (nome != null && email.contains("@") && senha != null && senha.length()>5 && telefone != null && cargo.length() > 2) {
+			
 			Usuario user = new Funcionario(nome, email, ID, senha, telefone, cargo);
 			user.cadastrar(user); //BD ou arquivo.
 			return true;

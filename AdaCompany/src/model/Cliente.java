@@ -5,6 +5,7 @@ import java.util.List;
 
 public final class Cliente extends Usuario {
 	private String CNPJ;
+	private String endereco;
 	private List<Orcamento> listaOrcamentos = new ArrayList<>();
 	
 	public Cliente() {
@@ -28,5 +29,14 @@ public final class Cliente extends Usuario {
 	public void setCNPJ(String CNPJ) {
 		this.CNPJ = CNPJ;
 	}
+
+	public String getEndereco() {
+		return endereco;
+	}
+
+	public void setEndereco(String endereco) {
+		this.endereco = endereco;
+	}
+	
 
 }

@@ -2,6 +2,9 @@ package model;
 
 import java.io.Serializable;
 
+import dao.UsuarioDAO;
+import dao.exceptions.ExceptionDAO;
+
 public abstract class Usuario implements Serializable {
 	/**
 	 * 
@@ -51,8 +54,8 @@ public abstract class Usuario implements Serializable {
 		usuarioLogado = null;
 	}
 
-	public void cadastrar(Usuario user) {
-		//salvar no BD
+	public void cadastrar(Usuario user) throws ExceptionDAO {
+		new UsuarioDAO().cadastrarUsuario(user); //salva no BD.
 	}
 
 	public void bloquearAcesso() {
@@ -104,7 +107,7 @@ public abstract class Usuario implements Serializable {
 	}
 
 	public Integer getID() {
-		return 1; //teste conexao BD
+		return this.ID;
 	}
 
 }
