@@ -55,7 +55,7 @@ public abstract class Usuario implements Serializable {
 	}
 
 	public void cadastrar(Usuario user) throws ExceptionDAO {
-		new UsuarioDAO().cadastrarUsuario(user); //salva no BD.
+		new UsuarioDAO().cadastrar(user); //salva no BD.
 	}
 
 	public void bloquearAcesso() {

@@ -16,6 +16,15 @@ public class CadastroController {
 		}
 		return false;
 	}
+        
+        public boolean cadastrarUsuario(String CNPJ, String nome, Integer ID, String email, String senha, String telefone, String endereco) throws ExceptionDAO {
+		if (nome != null && email.contains("@") && senha != null && senha.length()>5 && telefone != null) {
+			Usuario user = new Cliente(CNPJ, nome, ID, email, senha, telefone, endereco);
+			user.cadastrar(user);//BD ou arquivo.
+			return true;
+		}
+		return false;
+	}
 	
 	public boolean cadastrarAdmin(String cargo, String nome, Integer ID, String email, String senha, String telefone) throws ExceptionDAO {
 		if (nome != null && email.contains("@") && senha != null && senha.length()>5 && telefone != null && cargo.length() > 2) {

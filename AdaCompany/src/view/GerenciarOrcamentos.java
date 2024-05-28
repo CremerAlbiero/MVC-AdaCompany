@@ -40,7 +40,6 @@ public class GerenciarOrcamentos extends javax.swing.JFrame {
         filler1 = new javax.swing.Box.Filler(new java.awt.Dimension(0, 0), new java.awt.Dimension(0, 0), new java.awt.Dimension(32767, 0));
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
-        setMaximumSize(jPanelContainer.getMaximumSize());
         setSize(jPanelContainer.getSize());
 
         jPanelContainer.setBackground(new java.awt.Color(54, 84, 134));
@@ -78,6 +77,11 @@ public class GerenciarOrcamentos extends javax.swing.JFrame {
 
         jButtonConsultar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagens/consultarIcon.png"))); // NOI18N
         jButtonConsultar.setToolTipText("Consultar mais detalhes");
+        jButtonConsultar.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jButtonConsultarActionPerformed(evt);
+            }
+        });
 
         jButtonEditarOrc.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagens/editarIcon.png"))); // NOI18N
         jButtonEditarOrc.setToolTipText("Editar dados do orcamento");
@@ -89,9 +93,19 @@ public class GerenciarOrcamentos extends javax.swing.JFrame {
 
         jButtonConcluirStatus.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagens/concluirIcon.png"))); // NOI18N
         jButtonConcluirStatus.setToolTipText("Concluir status");
+        jButtonConcluirStatus.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jButtonConcluirStatusActionPerformed(evt);
+            }
+        });
 
         jButtonCancelarStatus.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagens/cancelarIcon.png"))); // NOI18N
         jButtonCancelarStatus.setToolTipText("Cancelar status");
+        jButtonCancelarStatus.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jButtonCancelarStatusActionPerformed(evt);
+            }
+        });
 
         jButton1.setBackground(new java.awt.Color(83, 92, 145));
         jButton1.setFont(new java.awt.Font("Calibri", 0, 18)); // NOI18N
@@ -171,6 +185,18 @@ public class GerenciarOrcamentos extends javax.swing.JFrame {
     private void jButtonEditarOrcActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButtonEditarOrcActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_jButtonEditarOrcActionPerformed
+
+    private void jButtonConsultarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButtonConsultarActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_jButtonConsultarActionPerformed
+
+    private void jButtonConcluirStatusActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButtonConcluirStatusActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_jButtonConcluirStatusActionPerformed
+
+    private void jButtonCancelarStatusActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButtonCancelarStatusActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_jButtonCancelarStatusActionPerformed
 
     /**
      * @param args the command line arguments

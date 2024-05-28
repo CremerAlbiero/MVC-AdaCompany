@@ -11,6 +11,12 @@ public final class Cliente extends Usuario {
 	public Cliente() {
 		//teste em orcamento. remover depois construtor vazio.
 	}
+        
+        public Cliente(String CNPJ, String nomeCompleto, Integer ID, String email, String senha, String telefone, String endereco) {
+		super(nomeCompleto, ID, email, senha, telefone);
+		this.CNPJ = CNPJ;
+                this.endereco = endereco;
+	}
 	
 	public Cliente(String CNPJ, String nomeCompleto, Integer ID, String email, String senha, String telefone) {
 		super(nomeCompleto, ID, email, senha, telefone);

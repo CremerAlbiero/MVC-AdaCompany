@@ -12,7 +12,7 @@ import model.Usuario;
 
 public class UsuarioDAO {
 
-	public void cadastrarUsuario(Usuario user) throws ExceptionDAO {
+	public void cadastrar(Usuario user) throws ExceptionDAO {
 		
 		String sqlUsuario = "insert into Usuario(NomeCompleto, Email, Senha, Telefone) value (?,?,?,?)";
 		String sqlCliente = "insert into Cliente(NomeCliente, Telefone, Endereco, CNPJ, fk_UsuarioID) value (?,?,?,?,?)";

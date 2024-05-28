@@ -5,6 +5,7 @@
 package view;
 
 import controller.OrcamentoController;
+import controller.ServicoController;
 import model.Servico;
 import model.enums.TipoServico;
 
@@ -71,7 +72,7 @@ public class GerenciarServicos extends javax.swing.JFrame {
         jComboBoxTipoServ.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Adaptação de Site", "Desenvolvimento de Site", "Consultoria" }));
 
         jFormattedTextValorCalculado.setBackground(new java.awt.Color(204, 204, 204));
-        jFormattedTextValorCalculado.setFormatterFactory(new javax.swing.text.DefaultFormatterFactory(new javax.swing.text.NumberFormatter(java.text.NumberFormat.getCurrencyInstance())));
+        jFormattedTextValorCalculado.setFormatterFactory(new javax.swing.text.DefaultFormatterFactory(new javax.swing.text.NumberFormatter(new java.text.DecimalFormat("¤#,##0"))));
         jFormattedTextValorCalculado.setToolTipText("");
         jFormattedTextValorCalculado.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -86,7 +87,7 @@ public class GerenciarServicos extends javax.swing.JFrame {
         jLabelNovoValor1.setText("Novo valor:");
 
         jFormattedTextInputNovoValor.setBackground(new java.awt.Color(204, 204, 204));
-        jFormattedTextInputNovoValor.setFormatterFactory(new javax.swing.text.DefaultFormatterFactory(new javax.swing.text.NumberFormatter(java.text.NumberFormat.getCurrencyInstance())));
+        jFormattedTextInputNovoValor.setFormatterFactory(new javax.swing.text.DefaultFormatterFactory(new javax.swing.text.NumberFormatter(new java.text.DecimalFormat("¤#,##0"))));
         jFormattedTextInputNovoValor.setToolTipText("");
 
         jButtonLimpar.setBackground(new java.awt.Color(83, 92, 145));
@@ -195,11 +196,11 @@ public class GerenciarServicos extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void jFormattedTextValorCalculadoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jFormattedTextValorCalculadoActionPerformed
-        //ServicoController
+        ServicoController controller = new ServicoController();
         String tipo = (String) jComboBoxTipoServ.getSelectedItem();
-        //TipoServico tipoServ = controller.getTipoSelecionado(tipo);
-        //Double valorServico = Servico.getValor(tipoServ);
-        //jFormattedTextValorCalculado.setText(String.format("%.2f", valorServico));
+        TipoServico tipoServ = controller.getTipoSelecionado(tipo);
+        Double valorServico = Servico.getValor(tipoServ);
+        jFormattedTextValorCalculado.setText(String.format("%.2f", valorServico));
     }//GEN-LAST:event_jFormattedTextValorCalculadoActionPerformed
 
     private void jButtonLimparActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButtonLimparActionPerformed

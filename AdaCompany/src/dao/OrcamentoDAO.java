@@ -24,7 +24,7 @@ public class OrcamentoDAO {
 			pStatement.setString(4, orc.getTipoServico().toString());
 			pStatement.setString(5, orc.getStatus().toString());
 			pStatement.setString(6, orc.getDescricao());
-			pStatement.setInt(7, orc.getUsuario().getID()); //alterar depois ID CLIENTE.
+			pStatement.setInt(7, 1); //alterar valor teste "1" para getID() do user logado. 
 			
 			pStatement.execute();
 			

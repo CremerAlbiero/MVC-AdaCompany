@@ -7,6 +7,7 @@ package view;
 import javax.swing.JOptionPane;
 
 import controller.OrcamentoController;
+import controller.ServicoController;
 import model.Cliente;
 import model.Servico;
 import model.Usuario;
@@ -208,22 +209,22 @@ public class CadastroOrcamento extends javax.swing.JFrame {
             jPanelContainerLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanelContainerLayout.createSequentialGroup()
                 .addContainerGap()
-                .addComponent(jPanelEsquerda, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(jPanelEsquerda, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addGroup(jPanelContainerLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(jLabelTiulo)
-                    .addComponent(jPanelFormulario, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(jPanelFormulario, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                 .addContainerGap(11, Short.MAX_VALUE))
         );
         jPanelContainerLayout.setVerticalGroup(
             jPanelContainerLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanelContainerLayout.createSequentialGroup()
-                .addContainerGap(22, Short.MAX_VALUE)
-                .addComponent(jLabelTiulo)
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addComponent(jLabelTiulo, javax.swing.GroupLayout.PREFERRED_SIZE, 80, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(18, 18, 18)
                 .addGroup(jPanelContainerLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(jPanelFormulario, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jPanelEsquerda, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                    .addComponent(jPanelFormulario, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(jPanelEsquerda, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
         );
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
@@ -235,7 +236,7 @@ public class CadastroOrcamento extends javax.swing.JFrame {
                 .addComponent(jLabelClickParaVisualizarOrcamentos, javax.swing.GroupLayout.PREFERRED_SIZE, 127, javax.swing.GroupLayout.PREFERRED_SIZE))
             .addGroup(layout.createSequentialGroup()
                 .addContainerGap()
-                .addComponent(jPanelContainer, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addComponent(jPanelContainer, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -259,17 +260,16 @@ public class CadastroOrcamento extends javax.swing.JFrame {
         if (resposta== JOptionPane.YES_OPTION) {
             OrcamentoController controller = new OrcamentoController();
             String tipo = (String) jComboBoxTipoServ.getSelectedItem();
-            TipoServico tipoServ = controller.getTipoSelecionado(tipo);
             String descricao = jTextAreaDescricao.getText();
             Usuario user = new Cliente();
             boolean sucesso;
 
             try {
-                    sucesso = controller.gerarOrcamento(user, tipoServ, descricao);
+                    sucesso = controller.gerarOrcamento(user, tipo, descricao);
 
-                    if (sucesso==true) {
+                    if (sucesso) {
                             JOptionPane.showMessageDialog(null, "Orçamento Cadastrado com sucesso.");
-                            jButtonLimparActionPerformed(evt);
+                            
                     }
                     else {
                             if (descricao.isEmpty()) {
@@ -279,7 +279,7 @@ public class CadastroOrcamento extends javax.swing.JFrame {
                     }
 
             } catch(Exception erro) {
-                    JOptionPane.showMessageDialog(null, "Erro: " + erro.getCause());
+                    JOptionPane.showMessageDialog(null, "Erro: " + erro.getMessage());
             }
         }
         else {
@@ -290,7 +290,7 @@ public class CadastroOrcamento extends javax.swing.JFrame {
     private void jComboBoxTipoServActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jComboBoxTipoServActionPerformed
         OrcamentoController controller = new OrcamentoController();
         String tipo = (String) jComboBoxTipoServ.getSelectedItem();
-        TipoServico tipoServ = controller.getTipoSelecionado(tipo);
+        TipoServico tipoServ = ServicoController.getTipoSelecionado(tipo);
         
         Double valorServico = Servico.getValor(tipoServ);
         jTextFieldValorCalculado.setText(String.format("%.2f", valorServico));
