@@ -6,6 +6,11 @@ package view;
 
 import controller.OrcamentoController;
 import controller.ServicoController;
+import dao.exceptions.ExceptionDAO;
+import java.sql.SQLException;
+import java.util.logging.Level;
+import java.util.logging.Logger;
+import javax.swing.JOptionPane;
 import model.Servico;
 import model.enums.TipoServico;
 
@@ -37,12 +42,12 @@ public class GerenciarServicos extends javax.swing.JFrame {
         jPanelFormulario = new javax.swing.JPanel();
         jLabelTipoServ = new javax.swing.JLabel();
         jComboBoxTipoServ = new javax.swing.JComboBox<>();
-        jFormattedTextValorCalculado = new javax.swing.JFormattedTextField();
         jLabelNovoValor = new javax.swing.JLabel();
         jLabelNovoValor1 = new javax.swing.JLabel();
-        jFormattedTextInputNovoValor = new javax.swing.JFormattedTextField();
         jButtonLimpar = new javax.swing.JButton();
-        jButtonSalvar1 = new javax.swing.JButton();
+        jButtonSalvar = new javax.swing.JButton();
+        jTextFieldNovoValor = new javax.swing.JFormattedTextField();
+        jTextFieldValorAtual = new javax.swing.JTextField();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
 
@@ -70,25 +75,18 @@ public class GerenciarServicos extends javax.swing.JFrame {
 
         jComboBoxTipoServ.setBackground(new java.awt.Color(122, 122, 252));
         jComboBoxTipoServ.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Adaptação de Site", "Desenvolvimento de Site", "Consultoria" }));
-
-        jFormattedTextValorCalculado.setBackground(new java.awt.Color(204, 204, 204));
-        jFormattedTextValorCalculado.setFormatterFactory(new javax.swing.text.DefaultFormatterFactory(new javax.swing.text.NumberFormatter(new java.text.DecimalFormat("¤#,##0"))));
-        jFormattedTextValorCalculado.setToolTipText("");
-        jFormattedTextValorCalculado.addActionListener(new java.awt.event.ActionListener() {
+        jComboBoxTipoServ.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jFormattedTextValorCalculadoActionPerformed(evt);
+                jComboBoxTipoServActionPerformed(evt);
             }
         });
 
         jLabelNovoValor.setFont(new java.awt.Font("Calibri", 0, 18)); // NOI18N
-        jLabelNovoValor.setText("Valor atual:");
+        jLabelNovoValor.setText("Valor Padrão:");
 
         jLabelNovoValor1.setFont(new java.awt.Font("Calibri", 0, 18)); // NOI18N
         jLabelNovoValor1.setText("Novo valor:");
-
-        jFormattedTextInputNovoValor.setBackground(new java.awt.Color(204, 204, 204));
-        jFormattedTextInputNovoValor.setFormatterFactory(new javax.swing.text.DefaultFormatterFactory(new javax.swing.text.NumberFormatter(new java.text.DecimalFormat("¤#,##0"))));
-        jFormattedTextInputNovoValor.setToolTipText("");
+        jLabelNovoValor1.setToolTipText("");
 
         jButtonLimpar.setBackground(new java.awt.Color(83, 92, 145));
         jButtonLimpar.setFont(new java.awt.Font("Calibri", 0, 18)); // NOI18N
@@ -100,13 +98,33 @@ public class GerenciarServicos extends javax.swing.JFrame {
             }
         });
 
-        jButtonSalvar1.setBackground(new java.awt.Color(83, 92, 145));
-        jButtonSalvar1.setFont(new java.awt.Font("Calibri", 0, 18)); // NOI18N
-        jButtonSalvar1.setForeground(new java.awt.Color(255, 255, 255));
-        jButtonSalvar1.setText("Salvar");
-        jButtonSalvar1.addActionListener(new java.awt.event.ActionListener() {
+        jButtonSalvar.setBackground(new java.awt.Color(83, 92, 145));
+        jButtonSalvar.setFont(new java.awt.Font("Calibri", 0, 18)); // NOI18N
+        jButtonSalvar.setForeground(new java.awt.Color(255, 255, 255));
+        jButtonSalvar.setText("Salvar");
+        jButtonSalvar.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jButtonSalvar1ActionPerformed(evt);
+                jButtonSalvarActionPerformed(evt);
+            }
+        });
+
+        jTextFieldNovoValor.setBackground(new java.awt.Color(204, 204, 204));
+        try {
+            jTextFieldNovoValor.setFormatterFactory(new javax.swing.text.DefaultFormatterFactory(new javax.swing.text.MaskFormatter("####.##")));
+        } catch (java.text.ParseException ex) {
+            ex.printStackTrace();
+        }
+        jTextFieldNovoValor.setToolTipText("valor será alterado no banco de dados.");
+        jTextFieldNovoValor.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jTextFieldNovoValorActionPerformed(evt);
+            }
+        });
+
+        jTextFieldValorAtual.setBackground(new java.awt.Color(204, 204, 204));
+        jTextFieldValorAtual.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jTextFieldValorAtualActionPerformed(evt);
             }
         });
 
@@ -126,19 +144,16 @@ public class GerenciarServicos extends javax.swing.JFrame {
                         .addGroup(jPanelFormularioLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
                             .addComponent(jLabelNovoValor)
                             .addComponent(jLabelNovoValor1))
-                        .addGap(29, 29, 29)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                         .addGroup(jPanelFormularioLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(jFormattedTextInputNovoValor, javax.swing.GroupLayout.PREFERRED_SIZE, 161, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(jFormattedTextValorCalculado, javax.swing.GroupLayout.PREFERRED_SIZE, 161, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                            .addComponent(jTextFieldNovoValor, javax.swing.GroupLayout.PREFERRED_SIZE, 121, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(jTextFieldValorAtual, javax.swing.GroupLayout.PREFERRED_SIZE, 121, javax.swing.GroupLayout.PREFERRED_SIZE)))
                     .addGroup(jPanelFormularioLayout.createSequentialGroup()
-                        .addGap(274, 274, 274)
+                        .addGap(116, 116, 116)
+                        .addComponent(jButtonSalvar, javax.swing.GroupLayout.PREFERRED_SIZE, 110, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(48, 48, 48)
                         .addComponent(jButtonLimpar, javax.swing.GroupLayout.PREFERRED_SIZE, 110, javax.swing.GroupLayout.PREFERRED_SIZE)))
                 .addContainerGap(273, Short.MAX_VALUE))
-            .addGroup(jPanelFormularioLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                .addGroup(jPanelFormularioLayout.createSequentialGroup()
-                    .addGap(129, 129, 129)
-                    .addComponent(jButtonSalvar1, javax.swing.GroupLayout.PREFERRED_SIZE, 110, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addContainerGap(469, Short.MAX_VALUE)))
         );
         jPanelFormularioLayout.setVerticalGroup(
             jPanelFormularioLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -149,21 +164,20 @@ public class GerenciarServicos extends javax.swing.JFrame {
                     .addComponent(jComboBoxTipoServ, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(18, 18, 18)
                 .addGroup(jPanelFormularioLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jFormattedTextValorCalculado, javax.swing.GroupLayout.PREFERRED_SIZE, 52, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jLabelNovoValor, javax.swing.GroupLayout.PREFERRED_SIZE, 29, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(44, 44, 44)
+                    .addComponent(jLabelNovoValor, javax.swing.GroupLayout.PREFERRED_SIZE, 29, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jTextFieldValorAtual, javax.swing.GroupLayout.PREFERRED_SIZE, 34, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(61, 61, 61)
                 .addGroup(jPanelFormularioLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jFormattedTextInputNovoValor, javax.swing.GroupLayout.PREFERRED_SIZE, 52, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jLabelNovoValor1, javax.swing.GroupLayout.PREFERRED_SIZE, 29, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(jLabelNovoValor1, javax.swing.GroupLayout.PREFERRED_SIZE, 29, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jTextFieldNovoValor, javax.swing.GroupLayout.PREFERRED_SIZE, 37, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 102, Short.MAX_VALUE)
-                .addComponent(jButtonLimpar, javax.swing.GroupLayout.PREFERRED_SIZE, 47, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGroup(jPanelFormularioLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jButtonLimpar, javax.swing.GroupLayout.PREFERRED_SIZE, 47, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jButtonSalvar, javax.swing.GroupLayout.PREFERRED_SIZE, 47, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(17, 17, 17))
-            .addGroup(jPanelFormularioLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanelFormularioLayout.createSequentialGroup()
-                    .addContainerGap(312, Short.MAX_VALUE)
-                    .addComponent(jButtonSalvar1, javax.swing.GroupLayout.PREFERRED_SIZE, 47, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addGap(16, 16, 16)))
         );
+
+        jTextFieldValorAtual.setEditable(false);
 
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
@@ -195,27 +209,74 @@ public class GerenciarServicos extends javax.swing.JFrame {
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
-    private void jFormattedTextValorCalculadoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jFormattedTextValorCalculadoActionPerformed
-        ServicoController controller = new ServicoController();
-        String tipo = (String) jComboBoxTipoServ.getSelectedItem();
-        TipoServico tipoServ = controller.getTipoSelecionado(tipo);
-        Double valorServico = Servico.getValor(tipoServ);
-        jFormattedTextValorCalculado.setText(String.format("%.2f", valorServico));
-    }//GEN-LAST:event_jFormattedTextValorCalculadoActionPerformed
+    private void jButtonSalvarActionPerformed(java.awt.event.ActionEvent evt) {                                              
+        int resposta = JOptionPane.showConfirmDialog(rootPane, "Tem certeza? Essa ação alterará o valor do BD.");
+
+        if (resposta == JOptionPane.YES_OPTION) {
+            String novoValorTexto = jTextFieldNovoValor.getText().trim();
+            if (!novoValorTexto.isEmpty()) {
+                try {
+                    double novoValor = Double.parseDouble(novoValorTexto);
+                    if (novoValor >= 1000) {
+                        ServicoController controller = new ServicoController();
+                        String tipoServ = (String) jComboBoxTipoServ.getSelectedItem();
+                        boolean sucesso = controller.alterarServico(tipoServ, novoValor);
+
+                        if (sucesso) {
+                            JOptionPane.showMessageDialog(null, "Valor alterado com sucesso");
+                        } else {
+                            JOptionPane.showMessageDialog(null, "Erro ao alterar o valor do serviço");
+                        }
+                    } else {
+                        JOptionPane.showMessageDialog(null, "O novo valor deve ser maior ou igual a 1000.", "Erro", JOptionPane.ERROR_MESSAGE);
+                    }
+                } catch (NumberFormatException ex) {
+                    JOptionPane.showMessageDialog(null, "Por favor, insira um valor numérico válido.", "Erro", JOptionPane.ERROR_MESSAGE);
+                } catch (ExceptionDAO ex) {
+                    JOptionPane.showMessageDialog(null, "Erro: " + ex.toString());
+                    Logger.getLogger(GerenciarServicos.class.getName()).log(Level.SEVERE, null, ex);
+                }
+            } else {
+                JOptionPane.showMessageDialog(null, "Por favor, insira um valor.", "Erro", JOptionPane.ERROR_MESSAGE);
+            }
+        } else {
+        	JOptionPane.showMessageDialog(null, "Ação cancelada.", "Cancelado",JOptionPane.INFORMATION_MESSAGE);
+        }
+    }
+
+
+    private void jTextFieldNovoValorActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jTextFieldNovoValorActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_jTextFieldNovoValorActionPerformed
 
     private void jButtonLimparActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButtonLimparActionPerformed
-        jFormattedTextValorCalculado.setText("");
-        jFormattedTextInputNovoValor.setText("");
+        // TODO add your handling code here:
+        jTextFieldValorAtual.setText("");
+        jTextFieldNovoValor.setText("");
         jComboBoxTipoServ.setSelectedIndex(0);
     }//GEN-LAST:event_jButtonLimparActionPerformed
 
-    private void jButtonSalvar1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButtonSalvar1ActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_jButtonSalvar1ActionPerformed
+    private void jTextFieldValorAtualActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jTextFieldValorAtualActionPerformed
+
+        
+    }//GEN-LAST:event_jTextFieldValorAtualActionPerformed
+
+    private void jComboBoxTipoServActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jComboBoxTipoServActionPerformed
+
+        try {
+            ServicoController controller = new ServicoController();
+            String tipoServ = jComboBoxTipoServ.getSelectedItem().toString();
+            Servico serv = controller.consultaServico(tipoServ);
+            jTextFieldValorAtual.setText(Double.toString(serv.getValorPadrao()));
+        } catch (ExceptionDAO ex) {
+            JOptionPane.showMessageDialog(null, "Erro na consulta do tipo de serviço: " + ex.getMessage(), "Erro", JOptionPane.ERROR_MESSAGE);
+        }
+    }//GEN-LAST:event_jComboBoxTipoServActionPerformed
 
     /**
      * @param args the command line arguments
      */
+    
     public static void main(String args[]) {
         /* Set the Nimbus look and feel */
         //<editor-fold defaultstate="collapsed" desc=" Look and feel setting code (optional) ">
@@ -250,15 +311,15 @@ public class GerenciarServicos extends javax.swing.JFrame {
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton jButtonLimpar;
-    private javax.swing.JButton jButtonSalvar1;
+    private javax.swing.JButton jButtonSalvar;
     private javax.swing.JComboBox<String> jComboBoxTipoServ;
-    private javax.swing.JFormattedTextField jFormattedTextInputNovoValor;
-    private javax.swing.JFormattedTextField jFormattedTextValorCalculado;
     private javax.swing.JLabel jLabelNovoValor;
     private javax.swing.JLabel jLabelNovoValor1;
     private javax.swing.JLabel jLabelTipoServ;
     private javax.swing.JLabel jLabelTitulo;
     private javax.swing.JPanel jPanelContainer;
     private javax.swing.JPanel jPanelFormulario;
+    private javax.swing.JFormattedTextField jTextFieldNovoValor;
+    private javax.swing.JTextField jTextFieldValorAtual;
     // End of variables declaration//GEN-END:variables
 }

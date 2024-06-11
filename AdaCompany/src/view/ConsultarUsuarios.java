@@ -3,10 +3,20 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
  */
 package view;
+import java.util.ArrayList;
+import java.util.logging.Level;
+import java.util.logging.Logger;
+
+import javax.swing.table.DefaultTableModel;
+import controller.CadastroController;
+import dao.exceptions.ExceptionDAO;
+import model.Cliente;
+import model.Funcionario;
+import model.Usuario;
 
 /**
  *
- * @author Raphael
+ * @author CremerAlbiero
  */
 public class ConsultarUsuarios extends javax.swing.JFrame {
 
@@ -93,8 +103,18 @@ public class ConsultarUsuarios extends javax.swing.JFrame {
         jTextFieldInputEmail.setToolTipText("informe o email.");
 
         jButtonPesquisaNome.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagens/consultarIcon.png"))); // NOI18N
+        jButtonPesquisaNome.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jButtonPesquisaNomeActionPerformed(evt);
+            }
+        });
 
         jButtonPesquisaEmail.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagens/consultarIcon.png"))); // NOI18N
+        jButtonPesquisaEmail.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jButtonPesquisaEmailActionPerformed(evt);
+            }
+        });
 
         javax.swing.GroupLayout jPanelContainer1Layout = new javax.swing.GroupLayout(jPanelContainer1);
         jPanelContainer1.setLayout(jPanelContainer1Layout);
@@ -187,6 +207,87 @@ public class ConsultarUsuarios extends javax.swing.JFrame {
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
+
+    private void jButtonPesquisaEmailActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButtonPesquisaEmailActionPerformed
+        // TODO add your handling code here:
+        CadastroController controller = new CadastroController();
+        String email = jTextFieldInputEmail.getText();
+
+        DefaultTableModel tableModel = (DefaultTableModel) jTableUsuariosBD.getModel();
+        tableModel.setRowCount(0);
+
+        try {
+            ArrayList<Usuario> usuarios = controller.consultarUsuarios(email, 2);
+            for (Usuario user : usuarios) {
+                if (user instanceof Cliente) {
+                    Cliente cliente = (Cliente) user;
+                    tableModel.addRow(new Object[]{
+                        cliente.getNomeCompleto(),
+                        cliente.getEmail(),
+                        cliente.getTelefone(),
+                        cliente.getEndereco(),
+                        "Cliente",
+                        cliente.getCNPJ(),
+                        "N/A"
+                    });
+                } else {
+                    Funcionario funcionario = (Funcionario) user;
+                    tableModel.addRow(new Object[]{
+                        funcionario.getNomeCompleto(),
+                        funcionario.getEmail(),
+                        funcionario.getTelefone(),
+                        null,
+                        "Funcionario",
+                        null,
+                        funcionario.getCargo()
+                    });
+                }
+            }
+        } catch (ExceptionDAO e) {
+            Logger.getLogger(ConsultarUsuarios.class.getName()).log(Level.SEVERE, "Ocorreu um erro ao consultar usuários", e);
+        }
+        
+    }//GEN-LAST:event_jButtonPesquisaEmailActionPerformed
+
+    private void jButtonPesquisaNomeActionPerformed(java.awt.event.ActionEvent evt) {                                                    
+        CadastroController controller = new CadastroController();
+        String nome = jTextFieldInputNome.getText();
+
+        DefaultTableModel tableModel = (DefaultTableModel) jTableUsuariosBD.getModel();
+        tableModel.setRowCount(0);
+
+        try {
+            ArrayList<Usuario> usuarios = controller.consultarUsuarios(nome, 1);
+            for (Usuario user : usuarios) {
+                if (user instanceof Cliente) {
+                    Cliente cliente = (Cliente) user;
+                    tableModel.addRow(new Object[]{
+                        cliente.getNomeCompleto(),
+                        cliente.getEmail(),
+                        cliente.getTelefone(),
+                        cliente.getEndereco(),
+                        "Cliente",
+                        cliente.getCNPJ(),
+                        "N/A"
+                    });
+                } else {
+                    Funcionario funcionario = (Funcionario) user;
+                    tableModel.addRow(new Object[]{
+                        funcionario.getNomeCompleto(),
+                        funcionario.getEmail(),
+                        funcionario.getTelefone(),
+                        null,
+                        "Funcionario",
+                        null,
+                        funcionario.getCargo()
+                    });
+                }
+            }
+        } catch (ExceptionDAO e) {
+            Logger.getLogger(ConsultarUsuarios.class.getName()).log(Level.SEVERE, "Ocorreu um erro ao consultar usuários", e);
+        }
+    }
+
 
     /**
      * @param args the command line arguments

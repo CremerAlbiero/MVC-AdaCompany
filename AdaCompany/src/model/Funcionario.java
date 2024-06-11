@@ -1,9 +1,12 @@
 package model;
 
-import java.util.Scanner;
+import dao.ServicoDAO;
+import java.util.ArrayList;
 
+import controller.ServicoController;
+import dao.UsuarioDAO;
+import dao.exceptions.ExceptionDAO;
 import model.enums.StatusOrcamento;
-import model.enums.TipoServico;
 
 public class Funcionario extends Usuario implements Administracao {
 	/**
@@ -12,18 +15,22 @@ public class Funcionario extends Usuario implements Administracao {
 	private static final long serialVersionUID = 1L;
 	String cargo;
 	
+	
+	public Funcionario() {
+		//TESTE BD
+	}
+
 	public Funcionario(String nomeCompleto, String email, Integer ID, String senha, String telefone, String cargo) {
 		super(nomeCompleto, ID, email, senha, telefone);
 		this.cargo = cargo;
 	}
-	
-    @Override
-	public void cadastraAdmin() {
-		
-	}
-	
+
 	public void editarPerfil(Usuario user, int escolha) {
 	
+	}
+	
+	public ArrayList<Usuario> consultarUsuarios(String nome, int tipoConsulta) throws ExceptionDAO {
+		return new UsuarioDAO().consultarUsuarios(nome, tipoConsulta);
 	}
 
 	@Override
@@ -33,16 +40,16 @@ public class Funcionario extends Usuario implements Administracao {
 	}
 
 	@Override
-	public void alterarServico(Servico serv) {
-		// TODO Auto-generated method stub
+	public void alterarServico(String tipoServ, Double valor) throws ExceptionDAO {
+		//UPDATE TABLE SERVICO
+		
+		new ServicoDAO().alterarServico(ServicoController.getTipoSelecionado(tipoServ).toString(), valor);
 		
 	}
 
-
-
 	@Override
 	public void editarOrcamento(Orcamento orc, int escolha) {
-		
+		//alterar no BD
 	}
 
 	@Override
@@ -55,7 +62,6 @@ public class Funcionario extends Usuario implements Administracao {
 			orc.setStatus(StatusOrcamento.CONCLUIDO);
 		else
 			orc.setStatus(StatusOrcamento.DESENVOLVIMENTO);
-		
 	}
 
 	@Override
@@ -74,12 +80,17 @@ public class Funcionario extends Usuario implements Administracao {
 		return cargo;
 	}
 
-	private void setCargo(String cargo) {
+	public void setCargo(String cargo) {
 		this.cargo = cargo;
 	}
+
+	@Override
+	public void cadastraAdmin(Usuario user) throws ExceptionDAO {
+		new UsuarioDAO().cadastrar(user);
+		
+	}
 	
-	
-	
+
 	
 
 

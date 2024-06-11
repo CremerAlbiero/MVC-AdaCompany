@@ -41,6 +41,7 @@ public class TelaAdm extends javax.swing.JFrame {
         jMenuItemEditarPerfil = new javax.swing.JMenuItem();
         jMenuOrcamentos = new javax.swing.JMenu();
         jMenuItemListaOrcamentos = new javax.swing.JMenuItem();
+        jMenuItemGerarOrc = new javax.swing.JMenuItem();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setTitle("Administracao");
@@ -143,6 +144,15 @@ public class TelaAdm extends javax.swing.JFrame {
         });
         jMenuOrcamentos.add(jMenuItemListaOrcamentos);
 
+        jMenuItemGerarOrc.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagens/orcamento.png"))); // NOI18N
+        jMenuItemGerarOrc.setText("Gerar Orcamento");
+        jMenuItemGerarOrc.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jMenuItemGerarOrcActionPerformed(evt);
+            }
+        });
+        jMenuOrcamentos.add(jMenuItemGerarOrc);
+
         jMenuBarAdministracao.add(jMenuOrcamentos);
 
         setJMenuBar(jMenuBarAdministracao);
@@ -152,7 +162,7 @@ public class TelaAdm extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void jMenuItemCadastrarUsuarioActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenuItemCadastrarUsuarioActionPerformed
-       TelaCadastro cadastro = new TelaCadastro();
+       TelaCadastroUsuarios cadastro = new TelaCadastroUsuarios();
        cadastro.setVisible(true);
     }//GEN-LAST:event_jMenuItemCadastrarUsuarioActionPerformed
 
@@ -180,6 +190,12 @@ public class TelaAdm extends javax.swing.JFrame {
         EditarPerfil telaEditarPerfil = new EditarPerfil();
         telaEditarPerfil.setVisible(true);
     }//GEN-LAST:event_jMenuItemEditarPerfilActionPerformed
+
+    private void jMenuItemGerarOrcActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenuItemGerarOrcActionPerformed
+        // TODO add your handling code here:
+        CadastroOrcamento telaCadastroOrc = new CadastroOrcamento();
+        telaCadastroOrc.setVisible(true);
+    }//GEN-LAST:event_jMenuItemGerarOrcActionPerformed
 
     /**
      * @param args the command line arguments
@@ -223,6 +239,7 @@ public class TelaAdm extends javax.swing.JFrame {
     private javax.swing.JMenuItem jMenuItemCadastrarUsuario;
     private javax.swing.JMenuItem jMenuItemEditarPerfil;
     private javax.swing.JMenuItem jMenuItemEditarServico;
+    private javax.swing.JMenuItem jMenuItemGerarOrc;
     private javax.swing.JMenuItem jMenuItemListaOrcamentos;
     private javax.swing.JMenuItem jMenuItemUsuarios;
     private javax.swing.JMenuItem jMenuItemVisualizarServicos;

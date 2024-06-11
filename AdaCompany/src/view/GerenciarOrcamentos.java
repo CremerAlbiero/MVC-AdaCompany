@@ -4,7 +4,16 @@
  */
 package view;
 
+import controller.OrcamentoController;
+import dao.exceptions.ExceptionDAO;
 import java.awt.Color;
+import java.util.ArrayList;
+import java.util.logging.Level;
+import java.util.logging.Logger;
+import javax.swing.table.DefaultTableModel;
+import model.Cliente;
+import model.Orcamento;
+import model.Usuario;
 
 /**
  *
@@ -37,6 +46,7 @@ public class GerenciarOrcamentos extends javax.swing.JFrame {
         jButtonConcluirStatus = new javax.swing.JButton();
         jButtonCancelarStatus = new javax.swing.JButton();
         jButton1 = new javax.swing.JButton();
+        jButtonConsultarOrcamentos = new javax.swing.JButton();
         filler1 = new javax.swing.Box.Filler(new java.awt.Dimension(0, 0), new java.awt.Dimension(0, 0), new java.awt.Dimension(32767, 0));
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
@@ -54,17 +64,17 @@ public class GerenciarOrcamentos extends javax.swing.JFrame {
         jTableOrcamentosBD.setFont(new java.awt.Font("Calibri", 0, 12)); // NOI18N
         jTableOrcamentosBD.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
-                {null, null, null, null, null, null, null, null},
-                {null, null, null, null, null, null, null, null},
-                {null, null, null, null, null, null, null, null},
-                {null, null, null, null, null, null, null, null}
+                {null, null, null, null, null, null, null, null, null, null},
+                {null, null, null, null, null, null, null, null, null, null},
+                {null, null, null, null, null, null, null, null, null, null},
+                {null, null, null, null, null, null, null, null, null, null}
             },
             new String [] {
-                "Cliente", "CNPJ", "Valor Total", "Tipo Serviço", "Status", "Vendedor", "Descricao", "Selecionar"
+                "Cliente", "CNPJ", "Valor Total", "Tipo Serviço", "Status", "Vendedor", "Descricao", "Data", "Validade", "Selecionar"
             }
         ) {
             Class[] types = new Class [] {
-                java.lang.String.class, java.lang.String.class, java.lang.Double.class, java.lang.String.class, java.lang.String.class, java.lang.String.class, java.lang.String.class, java.lang.Boolean.class
+                java.lang.String.class, java.lang.String.class, java.lang.Double.class, java.lang.String.class, java.lang.String.class, java.lang.String.class, java.lang.String.class, java.lang.String.class, java.lang.String.class, java.lang.Boolean.class
             };
 
             public Class getColumnClass(int columnIndex) {
@@ -111,6 +121,22 @@ public class GerenciarOrcamentos extends javax.swing.JFrame {
         jButton1.setFont(new java.awt.Font("Calibri", 0, 18)); // NOI18N
         jButton1.setForeground(new java.awt.Color(255, 255, 255));
         jButton1.setText("Sair");
+        jButton1.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jButton1ActionPerformed(evt);
+            }
+        });
+
+        jButtonConsultarOrcamentos.setBackground(new java.awt.Color(83, 92, 145));
+        jButtonConsultarOrcamentos.setFont(new java.awt.Font("Calibri", 0, 18)); // NOI18N
+        jButtonConsultarOrcamentos.setForeground(new java.awt.Color(255, 255, 255));
+        jButtonConsultarOrcamentos.setText("Consultar");
+        jButtonConsultarOrcamentos.setToolTipText("realiza uma consulta no banco de dados com todos os orçamentos.");
+        jButtonConsultarOrcamentos.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jButtonConsultarOrcamentosActionPerformed(evt);
+            }
+        });
 
         javax.swing.GroupLayout jPanelContainerLayout = new javax.swing.GroupLayout(jPanelContainer);
         jPanelContainer.setLayout(jPanelContainerLayout);
@@ -132,7 +158,9 @@ public class GerenciarOrcamentos extends javax.swing.JFrame {
                         .addGap(19, 19, 19)
                         .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 828, javax.swing.GroupLayout.PREFERRED_SIZE))
                     .addGroup(jPanelContainerLayout.createSequentialGroup()
-                        .addGap(355, 355, 355)
+                        .addGap(222, 222, 222)
+                        .addComponent(jButtonConsultarOrcamentos, javax.swing.GroupLayout.PREFERRED_SIZE, 115, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(18, 18, 18)
                         .addComponent(jButton1, javax.swing.GroupLayout.PREFERRED_SIZE, 115, javax.swing.GroupLayout.PREFERRED_SIZE))
                     .addGroup(jPanelContainerLayout.createSequentialGroup()
                         .addGap(225, 225, 225)
@@ -153,7 +181,9 @@ public class GerenciarOrcamentos extends javax.swing.JFrame {
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 333, Short.MAX_VALUE)
                 .addGap(18, 18, 18)
-                .addComponent(jButton1, javax.swing.GroupLayout.PREFERRED_SIZE, 37, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGroup(jPanelContainerLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jButton1, javax.swing.GroupLayout.PREFERRED_SIZE, 37, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jButtonConsultarOrcamentos, javax.swing.GroupLayout.PREFERRED_SIZE, 37, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(166, 166, 166))
         );
 
@@ -162,19 +192,21 @@ public class GerenciarOrcamentos extends javax.swing.JFrame {
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
-                .addContainerGap()
-                .addComponent(jPanelContainer, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addComponent(filler1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(416, 416, 416))
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                        .addComponent(filler1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(416, 416, 416))
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                        .addComponent(jPanelContainer, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addContainerGap())))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
+                .addGap(16, 16, 16)
                 .addComponent(jPanelContainer, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(61, 61, 61)
+                .addGap(45, 45, 45)
                 .addComponent(filler1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(0, 789, Short.MAX_VALUE))
         );
@@ -197,6 +229,53 @@ public class GerenciarOrcamentos extends javax.swing.JFrame {
     private void jButtonCancelarStatusActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButtonCancelarStatusActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_jButtonCancelarStatusActionPerformed
+
+    private void jButtonConsultarOrcamentosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButtonConsultarOrcamentosActionPerformed
+        DefaultTableModel tableModel = (DefaultTableModel) jTableOrcamentosBD.getModel();
+        tableModel.setRowCount(0);
+        try {
+           ArrayList<Orcamento> listaOrcs = OrcamentoController.listarOrcamentos();
+           for(Orcamento orc : listaOrcs) {
+               Usuario user = orc.getUsuario();
+               
+               if(user instanceof Cliente) {
+            	   Cliente cliente = (Cliente) user;
+            	   tableModel.addRow(new Object[] {
+            			   cliente.getNomeCompleto(),
+            			   cliente.getCNPJ(),
+            			   orc.getValor(),
+            			   orc.getTipoServico().toString(),
+            			   orc.getStatus().toString(),
+            			   orc.getEmailVendedor(),
+            			   orc.getDescricao(),
+            			   orc.getDataCriacao(),
+            			   orc.getDataValidade()});
+               }
+               else {
+            	   tableModel.addRow(new Object[] {
+            			   "admin: " + user.getNomeCompleto(),
+            			   "N/A",
+            			   orc.getValor(),
+            			   orc.getTipoServico().toString(),
+            			   orc.getStatus().toString(),
+            			   orc.getEmailVendedor(),
+            			   orc.getDescricao(),
+            			   orc.getDataCriacao(),
+            			   orc.getDataValidade()});
+               }
+  
+               jTableOrcamentosBD.setModel(tableModel);
+           }
+               
+           
+        } catch (ExceptionDAO ex) {
+            Logger.getLogger(GerenciarOrcamentos.class.getName()).log(Level.SEVERE, null, ex);
+        }
+    }//GEN-LAST:event_jButtonConsultarOrcamentosActionPerformed
+
+    private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
+        this.dispose();
+    }//GEN-LAST:event_jButton1ActionPerformed
 
     /**
      * @param args the command line arguments
@@ -239,6 +318,7 @@ public class GerenciarOrcamentos extends javax.swing.JFrame {
     private javax.swing.JButton jButtonCancelarStatus;
     private javax.swing.JButton jButtonConcluirStatus;
     private javax.swing.JButton jButtonConsultar;
+    private javax.swing.JButton jButtonConsultarOrcamentos;
     private javax.swing.JButton jButtonEditarOrc;
     private javax.swing.JLabel jLabelTitulo;
     private javax.swing.JPanel jPanelContainer;

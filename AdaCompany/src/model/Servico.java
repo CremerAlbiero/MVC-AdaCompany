@@ -1,7 +1,11 @@
 package model;
 
 import java.io.Serializable;
+import java.sql.SQLException;
+import java.util.ArrayList;
 
+import dao.ServicoDAO;
+import dao.exceptions.ExceptionDAO;
 import model.enums.TipoServico;
 
 public class Servico implements Serializable {
@@ -11,7 +15,7 @@ public class Servico implements Serializable {
 	private static final long serialVersionUID = 1L;
 	private TipoServico tipo;
 	private String nome;
-	private static Double valor;
+	private Double valor;
 	
 	public Servico(TipoServico tipo, String nome, Double valor) {
 		this.tipo = tipo;
@@ -22,11 +26,14 @@ public class Servico implements Serializable {
 	private void gerenciarServicos(Servico serv) {
 		
 	}
+        
+        public static Servico consultaServico(String tipoServ) throws ExceptionDAO {
+            return new ServicoDAO().consultaServico(tipoServ);
+        }
 	
-	public void visualizarServicos() {
-		
+	public static ArrayList<Servico> visualizarServicos(String input) throws ExceptionDAO, SQLException {
+		return new ServicoDAO().visualizarServicos(input);
 	}
-	
 	
 	//======== getters setters =======================
 
@@ -54,6 +61,10 @@ public class Servico implements Serializable {
 		else
 			return 4000.00;
 	}
+        
+        public Double getValorPadrao() {
+            return this.valor;
+        }
 
 	public void setValor(Double valor) {
 		this.valor = valor;

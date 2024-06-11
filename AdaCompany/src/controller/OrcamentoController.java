@@ -1,7 +1,8 @@
 package controller;
 
+import java.util.ArrayList;
+
 import dao.exceptions.ExceptionDAO;
-import model.Cliente;
 import model.Orcamento;
 import model.Usuario;
 import model.enums.TipoServico;
@@ -19,6 +20,10 @@ public class OrcamentoController {
 		}
 		else
                     return false;
+	}
+	
+	public static ArrayList<Orcamento>listarOrcamentos() throws ExceptionDAO {
+		return Orcamento.listarOrcamentos();
 	}
             
 }

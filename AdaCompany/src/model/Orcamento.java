@@ -2,6 +2,7 @@ package model;
 
 import java.io.Serializable;
 import java.sql.Date;
+import java.util.ArrayList;
 
 import dao.OrcamentoDAO;
 import dao.exceptions.ExceptionDAO;
@@ -9,9 +10,7 @@ import model.enums.StatusOrcamento;
 import model.enums.TipoServico;
 
 public class Orcamento implements Serializable {
-	/**
-	 * 
-	 */
+
 	private static final long serialVersionUID = 1L;
 	private Date dataCriacao;
 	private Date dataValidade;
@@ -20,8 +19,22 @@ public class Orcamento implements Serializable {
 	private TipoServico tipoServico;
 	private String descricao;
 	private StatusOrcamento status;
+	private String emailVendedor;
 	
 	
+	//construtor para select no BD.
+	public Orcamento(Usuario usuario, TipoServico tipo, String descricao, Date dataCriacao,
+			Date dataValidade, double valor, StatusOrcamento status, String emailVendedor) {
+		this.dataCriacao = dataCriacao;
+		this.dataValidade = dataValidade;
+		this.usuario = usuario;
+		this.valor = valor;
+		this.tipoServico = tipo;
+		this.descricao = descricao;
+		this.status = status;
+		this.emailVendedor = emailVendedor;
+	}
+
 	public Orcamento(Usuario usuario, TipoServico tipo, String descricao) {
 		this.usuario = usuario;
 		this.valor = Servico.getValor(tipo);
@@ -29,12 +42,17 @@ public class Orcamento implements Serializable {
 		this.descricao = descricao;
 		this.status = StatusOrcamento.ANALISE;
 		this.dataCriacao =  new Date(System.currentTimeMillis());
-		
-        this.dataValidade = Date.valueOf(dataCriacao.toLocalDate().plusMonths(4));
+                this.dataValidade = Date.valueOf(dataCriacao.toLocalDate().plusMonths(4));
+                this.emailVendedor = null;
 	}
 	
 	public void gerarOrcamento(Orcamento orc) throws ExceptionDAO {
 		new OrcamentoDAO().cadastrarOrcamento(orc); //salva no BD.
+	}
+	
+	public static ArrayList<Orcamento> listarOrcamentos() throws ExceptionDAO {
+		return new OrcamentoDAO().listarOrcamentos(); //select no BD.
+		
 	}
 
 	// ==== getters setters ====
@@ -85,6 +103,20 @@ public class Orcamento implements Serializable {
 	public void setDataValidade(Date dataValidade) {
 		this.dataValidade = dataValidade;
 	}
+
+	public String getEmailVendedor() {
+		return this.emailVendedor;
+	}
+	
+	public void setEmailVendedor(String email) {
+		this.emailVendedor = email;
+	}
+
+
+
+
+	
    
+	
 
 }

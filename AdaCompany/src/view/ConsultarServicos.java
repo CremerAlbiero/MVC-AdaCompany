@@ -4,6 +4,14 @@
  */
 package view;
 
+import controller.ServicoController;
+import dao.exceptions.ExceptionDAO;
+import java.sql.SQLException;
+import java.util.ArrayList;
+import javax.swing.JOptionPane;
+import javax.swing.table.DefaultTableModel;
+import model.Servico;
+
 /**
  *
  * @author Raphael
@@ -30,7 +38,7 @@ public class ConsultarServicos extends javax.swing.JFrame {
         jPanelContainer = new javax.swing.JPanel();
         jPanelContainer1 = new javax.swing.JPanel();
         jScrollPane1 = new javax.swing.JScrollPane();
-        jTableUsuariosBD = new javax.swing.JTable();
+        jTableServicosBD = new javax.swing.JTable();
         jButton1 = new javax.swing.JButton();
         jLabelTipoUsuario = new javax.swing.JLabel();
         jTextFieldInputNome = new javax.swing.JTextField();
@@ -44,10 +52,10 @@ public class ConsultarServicos extends javax.swing.JFrame {
 
         jPanelContainer1.setBackground(new java.awt.Color(54, 84, 134));
 
-        jTableUsuariosBD.setAutoCreateRowSorter(true);
-        jTableUsuariosBD.setBackground(new java.awt.Color(236, 234, 234));
-        jTableUsuariosBD.setFont(new java.awt.Font("Calibri", 0, 12)); // NOI18N
-        jTableUsuariosBD.setModel(new javax.swing.table.DefaultTableModel(
+        jTableServicosBD.setAutoCreateRowSorter(true);
+        jTableServicosBD.setBackground(new java.awt.Color(236, 234, 234));
+        jTableServicosBD.setFont(new java.awt.Font("Calibri", 0, 12)); // NOI18N
+        jTableServicosBD.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
                 {null, null, null},
                 {null, null, null},
@@ -65,21 +73,31 @@ public class ConsultarServicos extends javax.swing.JFrame {
                 return types [columnIndex];
             }
         });
-        jTableUsuariosBD.setGridColor(new java.awt.Color(204, 204, 204));
-        jScrollPane1.setViewportView(jTableUsuariosBD);
+        jTableServicosBD.setGridColor(new java.awt.Color(204, 204, 204));
+        jScrollPane1.setViewportView(jTableServicosBD);
 
         jButton1.setBackground(new java.awt.Color(83, 92, 145));
         jButton1.setFont(new java.awt.Font("Calibri", 0, 18)); // NOI18N
         jButton1.setForeground(new java.awt.Color(255, 255, 255));
         jButton1.setText("Sair");
+        jButton1.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jButton1ActionPerformed(evt);
+            }
+        });
 
         jLabelTipoUsuario.setFont(new java.awt.Font("Calibri", 0, 18)); // NOI18N
         jLabelTipoUsuario.setForeground(new java.awt.Color(255, 255, 255));
         jLabelTipoUsuario.setText("Consulta por nome");
 
-        jTextFieldInputNome.setToolTipText("informe o nome do(s) usuário(s)");
+        jTextFieldInputNome.setToolTipText("informe o nome do servico");
 
         jButtonPesquisaNome.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagens/consultarIcon.png"))); // NOI18N
+        jButtonPesquisaNome.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jButtonPesquisaNomeActionPerformed(evt);
+            }
+        });
 
         javax.swing.GroupLayout jPanelContainer1Layout = new javax.swing.GroupLayout(jPanelContainer1);
         jPanelContainer1.setLayout(jPanelContainer1Layout);
@@ -147,6 +165,26 @@ public class ConsultarServicos extends javax.swing.JFrame {
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
+    private void jButtonPesquisaNomeActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButtonPesquisaNomeActionPerformed
+        String input = jTextFieldInputNome.getText();
+        ServicoController controller = new ServicoController();
+        DefaultTableModel tableModel = (DefaultTableModel) jTableServicosBD.getModel();
+        tableModel.setRowCount(0);
+        try {
+            ArrayList<Servico> servicos = controller.visualizarServicos(input);
+            for(Servico serv : servicos) {
+                tableModel.addRow(new Object[]{serv.getNome(), serv.getValorPadrao(), serv.getTipo().toString()});
+            }
+        } catch(ExceptionDAO | SQLException e) {
+            JOptionPane.showMessageDialog(null, "Erro na consulta: " + e.getMessage());
+        }
+        
+    }//GEN-LAST:event_jButtonPesquisaNomeActionPerformed
+
+    private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
+       this.dispose();
+    }//GEN-LAST:event_jButton1ActionPerformed
+
     /**
      * @param args the command line arguments
      */
@@ -190,7 +228,7 @@ public class ConsultarServicos extends javax.swing.JFrame {
     private javax.swing.JPanel jPanelContainer;
     private javax.swing.JPanel jPanelContainer1;
     private javax.swing.JScrollPane jScrollPane1;
-    private javax.swing.JTable jTableUsuariosBD;
+    private javax.swing.JTable jTableServicosBD;
     private javax.swing.JTextField jTextFieldInputNome;
     // End of variables declaration//GEN-END:variables
 }

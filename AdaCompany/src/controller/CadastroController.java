@@ -1,5 +1,7 @@
 package controller;
 
+import java.util.ArrayList;
+
 import dao.exceptions.ExceptionDAO;
 import model.Cliente;
 import model.Funcionario;
@@ -34,6 +36,13 @@ public class CadastroController {
 			return true;
 		}
 		return false;
+	}
+	
+	public ArrayList<Usuario> consultarUsuarios(String nome, int tipo) throws ExceptionDAO {
+		if (nome != null) {
+			return new Funcionario().consultarUsuarios(nome, tipo);
+		}
+		return null;
 	}
 	
 	

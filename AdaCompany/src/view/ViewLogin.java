@@ -179,7 +179,7 @@ public class ViewLogin extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void jButtonCadastrarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButtonCadastrarActionPerformed
-        TelaCadastro cadastro = new TelaCadastro();
+        TelaCadastroUsuarios cadastro = new TelaCadastroUsuarios();
         cadastro.setVisible(true);
     }//GEN-LAST:event_jButtonCadastrarActionPerformed
 

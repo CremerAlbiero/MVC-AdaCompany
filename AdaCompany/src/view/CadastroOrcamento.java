@@ -54,7 +54,7 @@ public class CadastroOrcamento extends javax.swing.JFrame {
         jButtonSalvar = new javax.swing.JButton();
         jLabelTiulo = new javax.swing.JLabel();
 
-        setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
 
         jPanelContainer.setBackground(new java.awt.Color(236, 236, 236));
 
@@ -273,7 +273,10 @@ public class CadastroOrcamento extends javax.swing.JFrame {
                     }
                     else {
                             if (descricao.isEmpty()) {
-                                    JOptionPane.showMessageDialog(null, "Informe os detalhes na descrição");
+                                    JOptionPane.showMessageDialog(null, "Informe os detalhes na descrição", "Erro", JOptionPane.ERROR_MESSAGE);
+                            }
+                            else if (descricao.trim().length() >= 500) {
+                            	JOptionPane.showMessageDialog(null, "A descrição não pode ultrapassar 500 caracteres. Forneça uma descrição menor.", "Erro", JOptionPane.ERROR_MESSAGE);
                             }
                             JOptionPane.showMessageDialog(null, "Os campos não foram preenchidos corretamente.");
                     }
