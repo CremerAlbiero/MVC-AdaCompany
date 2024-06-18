@@ -1,32 +1,27 @@
 package model;
 
+import dao.OrcamentoDAO;
 import dao.ServicoDAO;
 import java.util.ArrayList;
-
 import controller.ServicoController;
 import dao.UsuarioDAO;
 import dao.exceptions.ExceptionDAO;
-import model.enums.StatusOrcamento;
 
 public class Funcionario extends Usuario implements Administracao {
-	/**
-	 * 
-	 */
 	private static final long serialVersionUID = 1L;
 	String cargo;
 	
-	
 	public Funcionario() {
-		//TESTE BD
+		
+	}
+	
+	public Funcionario(String email, String senha){
+		super(email, senha);
 	}
 
 	public Funcionario(String nomeCompleto, String email, Integer ID, String senha, String telefone, String cargo) {
 		super(nomeCompleto, ID, email, senha, telefone);
 		this.cargo = cargo;
-	}
-
-	public void editarPerfil(Usuario user, int escolha) {
-	
 	}
 	
 	public ArrayList<Usuario> consultarUsuarios(String nome, int tipoConsulta) throws ExceptionDAO {
@@ -34,46 +29,30 @@ public class Funcionario extends Usuario implements Administracao {
 	}
 
 	@Override
-	public void alterarOrcamento(Orcamento orc) {
-		// TODO Auto-generated method stub
-		
-	}
-
-	@Override
 	public void alterarServico(String tipoServ, Double valor) throws ExceptionDAO {
-		//UPDATE TABLE SERVICO
-		
 		new ServicoDAO().alterarServico(ServicoController.getTipoSelecionado(tipoServ).toString(), valor);
-		
 	}
 
 	@Override
-	public void editarOrcamento(Orcamento orc, int escolha) {
-		//alterar no BD
+	public void editarOrcamento(Integer orcID, Double novoValor, String descricao, String emailVendedor) throws ExceptionDAO {
+		new OrcamentoDAO().editarOrcamento(orcID, novoValor, descricao, emailVendedor);
 	}
 
 	@Override
-	public void alterarStatusOrcamento(Orcamento orc, int escolha) {
+	public void alterarStatusOrcamento(int ID, int escolha) throws ExceptionDAO {
 		if (escolha == 1)
-			orc.setStatus(StatusOrcamento.ANALISE);
+			new OrcamentoDAO().alterarStatusOrcamento("ANALISE", ID);
 		else if (escolha == 2) 
-			orc.setStatus(StatusOrcamento.CANCELADO);
+			new OrcamentoDAO().alterarStatusOrcamento("CANCELADO", ID);
 		else if (escolha == 3)
-			orc.setStatus(StatusOrcamento.CONCLUIDO);
+			new OrcamentoDAO().alterarStatusOrcamento("CONCLUIDO", ID);
 		else
-			orc.setStatus(StatusOrcamento.DESENVOLVIMENTO);
+			new OrcamentoDAO().alterarStatusOrcamento("DESENVOLVIMENTO", ID);
 	}
 
 	@Override
-	public void editarOrcamento() {
-		// TODO Auto-generated method stub
-		
-	}
-
-	@Override
-	public void editarPerfil(Usuario user) {
-		// TODO Auto-generated method stub
-		
+	public void editarPerfil(Usuario user) throws ExceptionDAO {
+		new UsuarioDAO().editarUsuario(user);
 	}
 
 	public String getCargo() {
@@ -87,11 +66,7 @@ public class Funcionario extends Usuario implements Administracao {
 	@Override
 	public void cadastraAdmin(Usuario user) throws ExceptionDAO {
 		new UsuarioDAO().cadastrar(user);
-		
 	}
-	
-
-	
 
 
 }

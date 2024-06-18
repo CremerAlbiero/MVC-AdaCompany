@@ -10,17 +10,24 @@ import java.awt.Color;
 import java.util.ArrayList;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+
+import javax.swing.JOptionPane;
 import javax.swing.table.DefaultTableModel;
 import model.Cliente;
+import model.Funcionario;
 import model.Orcamento;
 import model.Usuario;
+import service.LoginService;
 
 /**
  *
  * @author CremerAlbiero
  */
 public class GerenciarOrcamentos extends javax.swing.JFrame {
-
+	private static final long serialVersionUID = 1L;
+	OrcamentoController controllerOrc = new OrcamentoController();
+	private LoginService loginService = LoginService.getInstance();
+	
     /**
      * Creates new form GerenciarOrcamentos
      */
@@ -41,7 +48,6 @@ public class GerenciarOrcamentos extends javax.swing.JFrame {
         jLabelTitulo = new javax.swing.JLabel();
         jScrollPane1 = new javax.swing.JScrollPane();
         jTableOrcamentosBD = new javax.swing.JTable();
-        jButtonConsultar = new javax.swing.JButton();
         jButtonEditarOrc = new javax.swing.JButton();
         jButtonConcluirStatus = new javax.swing.JButton();
         jButtonCancelarStatus = new javax.swing.JButton();
@@ -64,17 +70,17 @@ public class GerenciarOrcamentos extends javax.swing.JFrame {
         jTableOrcamentosBD.setFont(new java.awt.Font("Calibri", 0, 12)); // NOI18N
         jTableOrcamentosBD.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
-                {null, null, null, null, null, null, null, null, null, null},
-                {null, null, null, null, null, null, null, null, null, null},
-                {null, null, null, null, null, null, null, null, null, null},
-                {null, null, null, null, null, null, null, null, null, null}
+                {null, null, null, null, null, null, null, null, null, null, null},
+                {null, null, null, null, null, null, null, null, null, null, null},
+                {null, null, null, null, null, null, null, null, null, null, null},
+                {null, null, null, null, null, null, null, null, null, null, null}
             },
             new String [] {
-                "Cliente", "CNPJ", "Valor Total", "Tipo Serviço", "Status", "Vendedor", "Descricao", "Data", "Validade", "Selecionar"
+                "ID", "Cliente", "CNPJ", "Valor Total", "Tipo Serviço", "Status", "Vendedor", "Descricao", "Data", "Validade", "Selecionar"
             }
         ) {
             Class[] types = new Class [] {
-                java.lang.String.class, java.lang.String.class, java.lang.Double.class, java.lang.String.class, java.lang.String.class, java.lang.String.class, java.lang.String.class, java.lang.String.class, java.lang.String.class, java.lang.Boolean.class
+                java.lang.Integer.class, java.lang.String.class, java.lang.String.class, java.lang.Double.class, java.lang.String.class, java.lang.String.class, java.lang.String.class, java.lang.String.class, java.lang.String.class, java.lang.String.class, java.lang.Boolean.class
             };
 
             public Class getColumnClass(int columnIndex) {
@@ -84,14 +90,6 @@ public class GerenciarOrcamentos extends javax.swing.JFrame {
         jTableOrcamentosBD.setGridColor(new java.awt.Color(204, 204, 204));
         jScrollPane1.setViewportView(jTableOrcamentosBD);
         jTableOrcamentosBD.getAccessibleContext().setAccessibleName("");
-
-        jButtonConsultar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagens/consultarIcon.png"))); // NOI18N
-        jButtonConsultar.setToolTipText("Consultar mais detalhes");
-        jButtonConsultar.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jButtonConsultarActionPerformed(evt);
-            }
-        });
 
         jButtonEditarOrc.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagens/editarIcon.png"))); // NOI18N
         jButtonEditarOrc.setToolTipText("Editar dados do orcamento");
@@ -105,7 +103,11 @@ public class GerenciarOrcamentos extends javax.swing.JFrame {
         jButtonConcluirStatus.setToolTipText("Concluir status");
         jButtonConcluirStatus.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jButtonConcluirStatusActionPerformed(evt);
+                try {
+					jButtonConcluirStatusActionPerformed(evt);
+				} catch (ExceptionDAO e) {
+					e.printStackTrace();
+				}
             }
         });
 
@@ -144,8 +146,6 @@ public class GerenciarOrcamentos extends javax.swing.JFrame {
             jPanelContainerLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanelContainerLayout.createSequentialGroup()
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addComponent(jButtonConsultar, javax.swing.GroupLayout.PREFERRED_SIZE, 36, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(jButtonConcluirStatus, javax.swing.GroupLayout.PREFERRED_SIZE, 36, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(18, 18, 18)
                 .addComponent(jButtonEditarOrc, javax.swing.GroupLayout.PREFERRED_SIZE, 36, javax.swing.GroupLayout.PREFERRED_SIZE)
@@ -175,7 +175,6 @@ public class GerenciarOrcamentos extends javax.swing.JFrame {
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(jPanelContainerLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(jButtonConcluirStatus, javax.swing.GroupLayout.PREFERRED_SIZE, 32, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jButtonConsultar, javax.swing.GroupLayout.PREFERRED_SIZE, 32, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(jButtonEditarOrc, javax.swing.GroupLayout.PREFERRED_SIZE, 32, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(jButtonCancelarStatus, javax.swing.GroupLayout.PREFERRED_SIZE, 32, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
@@ -212,23 +211,78 @@ public class GerenciarOrcamentos extends javax.swing.JFrame {
         );
 
         pack();
-    }// </editor-fold>//GEN-END:initComponents
+    }
 
-    private void jButtonEditarOrcActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButtonEditarOrcActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_jButtonEditarOrcActionPerformed
+    private void jButtonEditarOrcActionPerformed(java.awt.event.ActionEvent evt) {                                                 
+    	DefaultTableModel model = (DefaultTableModel) jTableOrcamentosBD.getModel();
+        int[] selectedRows = jTableOrcamentosBD.getSelectedRows();
+        if (jTableOrcamentosBD.isEditing()) {
+            jTableOrcamentosBD.getCellEditor().stopCellEditing();
+        }
+        if (selectedRows.length == 0) {
+            JOptionPane.showMessageDialog(this, "Por favor, selecione pelo menos um orçamento para editar.", "Nenhum orçamento selecionado", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+        
+        for (int row : selectedRows) {
+            Integer orcID = (Integer) model.getValueAt(row, 0);
+            Double novoValor = (Double) model.getValueAt(row, 3);
+            String descricao = (String) model.getValueAt(row, 7);
+            String emailVendedor = (String) model.getValueAt(row, 6);
+            try {
+            	Funcionario func = new Funcionario();
+            	//controllerOrc.editarOrcamento(orcID, novoValor, descricao, emailVendedor);
+            	func.editarOrcamento(orcID, novoValor, descricao, emailVendedor);
+            } catch (ExceptionDAO e) {
+            	JOptionPane.showMessageDialog(this, "Erro ao concluir o status do orçamento. ID: " + orcID, e.getMessage(), JOptionPane.ERROR_MESSAGE);
+            }
+        }
+        jButtonConsultarOrcamentosActionPerformed(evt); //atualiza tabela.
+        model.fireTableDataChanged();
+    }
 
-    private void jButtonConsultarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButtonConsultarActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_jButtonConsultarActionPerformed
-
-    private void jButtonConcluirStatusActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButtonConcluirStatusActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_jButtonConcluirStatusActionPerformed
+    private void jButtonConcluirStatusActionPerformed(java.awt.event.ActionEvent evt) throws ExceptionDAO {   
+        DefaultTableModel model = (DefaultTableModel) jTableOrcamentosBD.getModel();
+        int[] selectedRows = jTableOrcamentosBD.getSelectedRows();
+       
+        if (selectedRows.length == 0) {
+            JOptionPane.showMessageDialog(this, "Por favor, selecione pelo menos um orçamento para concluir o status.", "Nenhum orçamento selecionado", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+        
+        for (int row : selectedRows) {
+            // Verifica se o orçamento está selecionado (coluna "Selecionar")
+            Integer orcID = (Integer) model.getValueAt(row, 0);
+            try {
+            	controllerOrc.alterarStatusOrcamento(orcID, 3);
+            } catch (ExceptionDAO e) {
+            	JOptionPane.showMessageDialog(this, "Erro ao concluir o status do orçamento. ID: " + orcID, e.getMessage(), JOptionPane.ERROR_MESSAGE);
+            }
+        }
+        jButtonConsultarOrcamentosActionPerformed(evt); //atualiza tabela.
+        model.fireTableDataChanged();
+    }
 
     private void jButtonCancelarStatusActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButtonCancelarStatusActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_jButtonCancelarStatusActionPerformed
+        DefaultTableModel model = (DefaultTableModel) jTableOrcamentosBD.getModel();
+        int[] selectedRows = jTableOrcamentosBD.getSelectedRows();
+       
+        if (selectedRows.length == 0) {
+            JOptionPane.showMessageDialog(this, "Por favor, selecione pelo menos um orçamento para cancelar o status.", "Nenhum orçamento selecionado", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+        
+        for (int row : selectedRows) {
+            Integer orcID = (Integer) model.getValueAt(row, 0);
+            try {
+            	controllerOrc.alterarStatusOrcamento(orcID, 2); //cancelar
+            } catch (ExceptionDAO e) {
+            	JOptionPane.showMessageDialog(this, "Erro ao cancelar o status do orçamento. ID: " + orcID, e.getMessage(), JOptionPane.ERROR_MESSAGE);
+            }
+        }
+        jButtonConsultarOrcamentosActionPerformed(evt); //atualiza tabela.
+        model.fireTableDataChanged();
+    }
 
     private void jButtonConsultarOrcamentosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButtonConsultarOrcamentosActionPerformed
         DefaultTableModel tableModel = (DefaultTableModel) jTableOrcamentosBD.getModel();
@@ -241,6 +295,7 @@ public class GerenciarOrcamentos extends javax.swing.JFrame {
                if(user instanceof Cliente) {
             	   Cliente cliente = (Cliente) user;
             	   tableModel.addRow(new Object[] {
+            			   orc.getID(),
             			   cliente.getNomeCompleto(),
             			   cliente.getCNPJ(),
             			   orc.getValor(),
@@ -317,7 +372,6 @@ public class GerenciarOrcamentos extends javax.swing.JFrame {
     private javax.swing.JButton jButton1;
     private javax.swing.JButton jButtonCancelarStatus;
     private javax.swing.JButton jButtonConcluirStatus;
-    private javax.swing.JButton jButtonConsultar;
     private javax.swing.JButton jButtonConsultarOrcamentos;
     private javax.swing.JButton jButtonEditarOrc;
     private javax.swing.JLabel jLabelTitulo;

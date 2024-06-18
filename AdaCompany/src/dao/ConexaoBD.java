@@ -31,7 +31,6 @@ public class ConexaoBD {
 	public static void main(String[] args) {
 		ConexaoBD conexaoBD = new ConexaoBD();
 		Connection conn = conexaoBD.getConnection();
-		// Aqui você pode usar a conexão para realizar operações no banco de dados
 
 	}
 

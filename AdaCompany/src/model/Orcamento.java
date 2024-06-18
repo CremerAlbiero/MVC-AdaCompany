@@ -12,6 +12,7 @@ import model.enums.TipoServico;
 public class Orcamento implements Serializable {
 
 	private static final long serialVersionUID = 1L;
+	private int ID;
 	private Date dataCriacao;
 	private Date dataValidade;
 	private Usuario usuario;
@@ -46,8 +47,8 @@ public class Orcamento implements Serializable {
                 this.emailVendedor = null;
 	}
 	
-	public void gerarOrcamento(Orcamento orc) throws ExceptionDAO {
-		new OrcamentoDAO().cadastrarOrcamento(orc); //salva no BD.
+	public void gerarOrcamento(Orcamento orc, Usuario user) throws ExceptionDAO {
+		new OrcamentoDAO().cadastrarOrcamento(orc, user); //salva no BD.
 	}
 	
 	public static ArrayList<Orcamento> listarOrcamentos() throws ExceptionDAO {
@@ -112,11 +113,13 @@ public class Orcamento implements Serializable {
 		this.emailVendedor = email;
 	}
 
+	public int getID() {
+		return ID;
+	}
 
-
-
-	
-   
-	
+	public void setID(int iD) {
+		ID = iD;
+	}
+		
 
 }

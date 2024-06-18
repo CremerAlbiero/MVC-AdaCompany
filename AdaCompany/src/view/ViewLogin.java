@@ -4,7 +4,10 @@
  */
 package view;
 
-import java.awt.BorderLayout;
+import javax.swing.JOptionPane;
+
+import controller.LoginController;
+import dao.exceptions.ExceptionDAO;
 
 /**
  *
@@ -38,7 +41,7 @@ public class ViewLogin extends javax.swing.JFrame {
         jTextFieldEmail = new javax.swing.JTextField();
         jLabelSenha = new javax.swing.JLabel();
         jPasswordField1 = new javax.swing.JPasswordField();
-        jButton1 = new javax.swing.JButton();
+        jButtonFazerLogin = new javax.swing.JButton();
         jLabel5 = new javax.swing.JLabel();
         jButtonCadastrar = new javax.swing.JButton();
 
@@ -67,11 +70,16 @@ public class ViewLogin extends javax.swing.JFrame {
 
         jPasswordField1.setText("jPasswordField1");
 
-        jButton1.setBackground(new java.awt.Color(83, 92, 145));
-        jButton1.setFont(new java.awt.Font("Calibri", 0, 18)); // NOI18N
-        jButton1.setForeground(new java.awt.Color(255, 255, 255));
-        jButton1.setText("Entrar");
-        jButton1.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        jButtonFazerLogin.setBackground(new java.awt.Color(83, 92, 145));
+        jButtonFazerLogin.setFont(new java.awt.Font("Calibri", 0, 18)); // NOI18N
+        jButtonFazerLogin.setForeground(new java.awt.Color(255, 255, 255));
+        jButtonFazerLogin.setText("Entrar");
+        jButtonFazerLogin.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        jButtonFazerLogin.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jButtonFazerLoginActionPerformed(evt);
+            }
+        });
 
         jLabel5.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         jLabel5.setText("para se cadastrar.");
@@ -96,7 +104,7 @@ public class ViewLogin extends javax.swing.JFrame {
                 .addGroup(jPanelLoginFormLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(jPanelLoginFormLayout.createSequentialGroup()
                         .addGap(25, 25, 25)
-                        .addComponent(jButton1, javax.swing.GroupLayout.PREFERRED_SIZE, 95, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(jButtonFazerLogin, javax.swing.GroupLayout.PREFERRED_SIZE, 95, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 114, Short.MAX_VALUE)
                         .addComponent(jButtonCadastrar)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
@@ -136,7 +144,7 @@ public class ViewLogin extends javax.swing.JFrame {
                 .addGroup(jPanelLoginFormLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(jPanelLoginFormLayout.createSequentialGroup()
                         .addGap(101, 101, 101)
-                        .addComponent(jButton1, javax.swing.GroupLayout.PREFERRED_SIZE, 35, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addComponent(jButtonFazerLogin, javax.swing.GroupLayout.PREFERRED_SIZE, 35, javax.swing.GroupLayout.PREFERRED_SIZE))
                     .addGroup(jPanelLoginFormLayout.createSequentialGroup()
                         .addGap(119, 119, 119)
                         .addGroup(jPanelLoginFormLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
@@ -183,6 +191,29 @@ public class ViewLogin extends javax.swing.JFrame {
         cadastro.setVisible(true);
     }//GEN-LAST:event_jButtonCadastrarActionPerformed
 
+    private void jButtonFazerLoginActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButtonFazerLoginActionPerformed
+        String email = jTextFieldEmail.getText().toLowerCase();
+        String senha = jPasswordField1.getText();
+
+        try {
+            LoginController controller = new LoginController();
+            
+            if(controller.validaLogin(email, senha)) {
+            	controller.realizarLogin(email, senha);
+            	this.dispose();
+            	new TelaAdm().setVisible(true);
+            }
+            else
+            	JOptionPane.showMessageDialog(null, "Dados inválidos.", "Erro de login.", JOptionPane.ERROR_MESSAGE);
+            	
+           
+            
+        } catch (ExceptionDAO e) {
+            System.err.println("Login failed: " + e.getMessage());
+        }
+        
+    }//GEN-LAST:event_jButtonFazerLoginActionPerformed
+
     /**
      * @param args the command line arguments
      */
@@ -220,8 +251,8 @@ public class ViewLogin extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JButton jButton1;
     private javax.swing.JButton jButtonCadastrar;
+    private javax.swing.JButton jButtonFazerLogin;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;

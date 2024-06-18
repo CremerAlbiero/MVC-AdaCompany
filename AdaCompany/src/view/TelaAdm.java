@@ -7,15 +7,12 @@ package view;
 import java.awt.BorderLayout;
 import java.awt.Color;
 
-/**
- *
- * @author CremerAlbiero
- */
-public class TelaAdm extends javax.swing.JFrame {
+import service.LoginService;
 
-    /**
-     * Creates new form TelaAdm
-     */
+
+public class TelaAdm extends javax.swing.JFrame {
+	private LoginService loginService = LoginService.getInstance();
+	
     public TelaAdm() {
         initComponents();
     }

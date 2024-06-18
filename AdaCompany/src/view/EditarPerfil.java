@@ -4,15 +4,24 @@
  */
 package view;
 
+import javax.swing.JOptionPane;
+
+import controller.CadastroController;
+import dao.exceptions.ExceptionDAO;
+import model.Cliente;
+import model.Funcionario;
+import model.Usuario;
+import service.LoginService;
+
 /**
  *
- * @author Raphael
+ * @author CremerAlbiero
  */
 public class EditarPerfil extends javax.swing.JFrame {
+	private static final long serialVersionUID = 1L;
+	private LoginService loginService = LoginService.getInstance();
+	private Usuario usuarioLogado = loginService.getUsuarioLogado();
 
-    /**
-     * Creates new form EditarPerfil
-     */
     public EditarPerfil() {
         initComponents();
     }
@@ -46,6 +55,7 @@ public class EditarPerfil extends javax.swing.JFrame {
         jLabelCargo = new javax.swing.JLabel();
         jLabelEndereco = new javax.swing.JLabel();
         jTextFieldEndereco = new javax.swing.JTextField();
+        jButtonMeuPerfil = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
         setResizable(false);
@@ -148,6 +158,19 @@ public class EditarPerfil extends javax.swing.JFrame {
         jTextFieldEndereco.setMinimumSize(new java.awt.Dimension(64, 25));
         jTextFieldEndereco.setPreferredSize(new java.awt.Dimension(64, 25));
 
+        jButtonMeuPerfil.setBackground(new java.awt.Color(83, 92, 145));
+        jButtonMeuPerfil.setFont(new java.awt.Font("Calibri", 0, 18)); // NOI18N
+        jButtonMeuPerfil.setForeground(new java.awt.Color(255, 255, 255));
+        jButtonMeuPerfil.setText("Meu Perfil");
+        jButtonMeuPerfil.setToolTipText("");
+        jButtonMeuPerfil.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        jButtonMeuPerfil.setHorizontalTextPosition(javax.swing.SwingConstants.CENTER);
+        jButtonMeuPerfil.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jButtonMeuPerfilActionPerformed(evt);
+            }
+        });
+
         javax.swing.GroupLayout jPanelCadastroUsuarioLayout = new javax.swing.GroupLayout(jPanelCadastroUsuario);
         jPanelCadastroUsuario.setLayout(jPanelCadastroUsuarioLayout);
         jPanelCadastroUsuarioLayout.setHorizontalGroup(
@@ -157,6 +180,8 @@ public class EditarPerfil extends javax.swing.JFrame {
                 .addGroup(jPanelCadastroUsuarioLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(jPanelCadastroUsuarioLayout.createSequentialGroup()
                         .addGap(0, 0, Short.MAX_VALUE)
+                        .addComponent(jButtonMeuPerfil, javax.swing.GroupLayout.PREFERRED_SIZE, 132, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(37, 37, 37)
                         .addComponent(jButtonEditar, javax.swing.GroupLayout.PREFERRED_SIZE, 101, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addGap(33, 33, 33)
                         .addComponent(jButtonLimpar, javax.swing.GroupLayout.PREFERRED_SIZE, 101, javax.swing.GroupLayout.PREFERRED_SIZE)
@@ -231,7 +256,8 @@ public class EditarPerfil extends javax.swing.JFrame {
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 105, Short.MAX_VALUE)
                 .addGroup(jPanelCadastroUsuarioLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jButtonLimpar, javax.swing.GroupLayout.PREFERRED_SIZE, 50, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jButtonEditar, javax.swing.GroupLayout.PREFERRED_SIZE, 50, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(jButtonEditar, javax.swing.GroupLayout.PREFERRED_SIZE, 50, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jButtonMeuPerfil, javax.swing.GroupLayout.PREFERRED_SIZE, 50, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(37, 37, 37))
         );
 
@@ -258,7 +284,7 @@ public class EditarPerfil extends javax.swing.JFrame {
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
                 .addContainerGap()
-                .addComponent(jPanelContainer, javax.swing.GroupLayout.DEFAULT_SIZE, 546, Short.MAX_VALUE)
+                .addComponent(jPanelContainer, javax.swing.GroupLayout.DEFAULT_SIZE, 547, Short.MAX_VALUE)
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
 
@@ -267,19 +293,70 @@ public class EditarPerfil extends javax.swing.JFrame {
 
     private void jButtonLimparActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButtonLimparActionPerformed
         jTextFieldNome.setText("");
-        jTextFieldNome.setText("");
         jTextFieldEmail.setText("");
         jPasswordField.setText("");
         jTextFieldEndereco.setText("");
         jFormattedTextFieldTelefone.setText("");
         jFormattedTextCNPJ.setText("");
         jTextFieldCargo.setText("");
-    }//GEN-LAST:event_jButtonLimparActionPerformed
+    }
 
     private void jButtonEditarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButtonEditarActionPerformed
-         //controller editarPerfil e BD.
+        //update.
+    	CadastroController controller = new CadastroController();
+    	boolean sucesso;
+    	try {
+			int escolha = JOptionPane.showConfirmDialog(null, "Tem certeza?");
+			if (escolha == JOptionPane.YES_OPTION) {
+				usuarioLogado.setNomeCompleto(jTextFieldNome.getText());
+				usuarioLogado.setEmail(jTextFieldEmail.getText());
+				char[] passwordChars = jPasswordField.getPassword();
+	            String novaSenha = new String(passwordChars);
+				usuarioLogado.setSenha(novaSenha);
+				usuarioLogado.setTelefone(jFormattedTextFieldTelefone.getText().replaceAll("[^\\d]", ""));
+				
+				if (usuarioLogado instanceof Funcionario) {
+					Funcionario func = (Funcionario) usuarioLogado;
+					func.setCargo(jTextFieldCargo.getText());
+				} else {
+					Cliente cliente = (Cliente) usuarioLogado;
+					cliente.setCNPJ(jFormattedTextCNPJ.getText().replaceAll("[^0-9]", ""));
+				}
+				
+				sucesso = controller.editarPerfil(usuarioLogado);
+				
+				if(sucesso) 
+					JOptionPane.showMessageDialog(this, "Perfil alterado com sucesso", "Edição de Perfil.", JOptionPane.INFORMATION_MESSAGE);
+				else 
+					JOptionPane.showMessageDialog(this, "Erro. Por favor forneça dados válidos.", "Edição de Perfil.", JOptionPane.ERROR_MESSAGE);
+			}
+			else
+				JOptionPane.showMessageDialog(this, "Ação cancelada", "Edição de Perfil.", JOptionPane.INFORMATION_MESSAGE);;
+				
+		} catch (ExceptionDAO e) {
+			// TODO Auto-generated catch block
+			JOptionPane.showMessageDialog(this, "Erro ao editar perfil: " + e.getMessage(), "Edição de Perfil.", JOptionPane.ERROR_MESSAGE);
+		}
+    }
 
-    }//GEN-LAST:event_jButtonEditarActionPerformed
+    private void jButtonMeuPerfilActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButtonMeuPerfilActionPerformed
+        Usuario user = usuarioLogado;
+        if (user instanceof Funcionario) {
+            Funcionario func = (Funcionario) user;
+            jFormattedTextCNPJ.setVisible(false);
+            jTextFieldCargo.setText(func.getCargo());
+        }
+        else {
+            Cliente cliente = (Cliente) user;
+            jTextFieldCargo.setVisible(false);
+            jFormattedTextCNPJ.setText(cliente.getCNPJ());
+        }
+        jTextFieldNome.setText(user.getNomeCompleto());
+        jTextFieldEmail.setText(user.getEmail());
+        jPasswordField.setText(user.getSenha());
+        jTextFieldEndereco.setText(user.getEmail());
+        jFormattedTextFieldTelefone.setText(user.getTelefone());
+    }//GEN-LAST:event_jButtonMeuPerfilActionPerformed
 
     /**
      * @param args the command line arguments
@@ -319,6 +396,7 @@ public class EditarPerfil extends javax.swing.JFrame {
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton jButtonEditar;
     private javax.swing.JButton jButtonLimpar;
+    private javax.swing.JButton jButtonMeuPerfil;
     private javax.swing.JFormattedTextField jFormattedTextCNPJ;
     private javax.swing.JFormattedTextField jFormattedTextFieldTelefone;
     private javax.swing.JLabel jLabelCargo;

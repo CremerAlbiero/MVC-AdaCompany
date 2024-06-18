@@ -22,14 +22,10 @@ public class Servico implements Serializable {
 		this.nome = nome;
 		this.valor = valor;
 	}
-	
-	private void gerenciarServicos(Servico serv) {
-		
-	}
         
-        public static Servico consultaServico(String tipoServ) throws ExceptionDAO {
+    public static Servico consultaServico(String tipoServ) throws ExceptionDAO {
             return new ServicoDAO().consultaServico(tipoServ);
-        }
+    }
 	
 	public static ArrayList<Servico> visualizarServicos(String input) throws ExceptionDAO, SQLException {
 		return new ServicoDAO().visualizarServicos(input);

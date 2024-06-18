@@ -45,6 +45,16 @@ public class CadastroController {
 		return null;
 	}
 	
+	public boolean editarPerfil(Usuario user) throws ExceptionDAO {
+		if (user instanceof Funcionario) {
+			new Funcionario().editarPerfil(user);
+			return true;
+		}
+		else {
+			new Cliente().editarPerfil(user);
+			return true;
+		}
+	}
 	
   
 }

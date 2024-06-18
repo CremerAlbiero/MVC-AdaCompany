@@ -12,17 +12,15 @@ import model.Cliente;
 import model.Servico;
 import model.Usuario;
 import model.enums.TipoServico;
+import service.LoginService;
 
 /**
  *
  * @author CremerAlbiero
  */
 public class CadastroOrcamento extends javax.swing.JFrame {
-	private Usuario usuarioLogado;//implementar lógica conforme orientação 20/05.
+	private LoginService loginService = LoginService.getInstance();
 
-    /**
-     * Creates new form CadastroOrcamento
-     */
     public CadastroOrcamento() {
 		initComponents();
     }
@@ -261,7 +259,7 @@ public class CadastroOrcamento extends javax.swing.JFrame {
             OrcamentoController controller = new OrcamentoController();
             String tipo = (String) jComboBoxTipoServ.getSelectedItem();
             String descricao = jTextAreaDescricao.getText();
-            Usuario user = new Cliente();
+            Usuario user = loginService.getUsuarioLogado(); //view não tem responsabilidade sobre o tipo de user logado.
             boolean sucesso;
 
             try {

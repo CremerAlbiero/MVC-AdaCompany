@@ -6,17 +6,12 @@ import dao.UsuarioDAO;
 import dao.exceptions.ExceptionDAO;
 
 public abstract class Usuario implements Serializable {
-	/**
-	 * 
-	 */
 	private static final long serialVersionUID = 1L;
 	protected String nomeCompleto;
-	protected final Integer ID;
+	protected Integer ID;
 	protected String email;
 	protected String senha;
 	protected String telefone;
-	protected boolean acessoBloqueado;
-	protected static Usuario usuarioLogado; // Referência ao usuário logado p instanciar em orcamento.
 	
 	
 	public Usuario() {
@@ -31,47 +26,30 @@ public abstract class Usuario implements Serializable {
 		this.senha = senha;
 		this.telefone = telefone;
 	}
-	//metodos de login devem acessar BD. 
-
-	private boolean validaLogin(String email, String senha) {// autenticar
-		return email.equals(this.email) && senha.equals(this.senha);
-	}
-
-	public void realizarLogin(String email, String senha) {
-		Usuario usuario = this;
-		if (usuario.validaLogin(email, senha)) {
-			usuarioLogado = usuario;
-			return;
-		}
-		usuarioLogado = null; // Se não encontrar nenhum usuário no BD.
+	
+	public Usuario(String email, String senha) {
+		this.email = email;
+		this.senha = senha;
 	}
 	
-	public static Usuario getUsuarioLogado() {
-		return usuarioLogado; //mudar e criar classe Login.
+	//metodos de login devem acessar BD. 
+	public static Usuario realizarLogin(String email, String senha) throws ExceptionDAO {
+		return new UsuarioDAO().realizarLogin(email, senha);
 	}
-
-	public static void logout() {
-		usuarioLogado = null;
+	
+	public static boolean validaLogin(String email, String senha) throws ExceptionDAO {
+		return new UsuarioDAO().validaLogin(email, senha);
 	}
 
 	public void cadastrar(Usuario user) throws ExceptionDAO {
 		new UsuarioDAO().cadastrar(user); //salva no BD.
 	}
 
-	public void bloquearAcesso() {
-		this.acessoBloqueado = true;
-	}
-	
-	public void desbloquearAcesso() {
-		this.acessoBloqueado = false;
-	}
-
 	public void recuperarSenha() {
 	}
 
-	public abstract void editarPerfil(Usuario user);
+	public abstract void editarPerfil(Usuario user) throws ExceptionDAO;
 
-	
 	
 	// ===== getters setters =====
 	public String getNomeCompleto() {
@@ -108,6 +86,10 @@ public abstract class Usuario implements Serializable {
 
 	public Integer getID() {
 		return this.ID;
+	}
+	
+	public void setID(int ID) {
+		this.ID = ID;
 	}
 
 }
