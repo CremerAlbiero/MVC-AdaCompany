@@ -8,10 +8,6 @@ import javax.swing.JOptionPane;
 
 import controller.CadastroController;
 
-/**
- *
- * @author CremerAlbiero
- */
 public class TelaCadastroUsuarios extends javax.swing.JFrame {
     boolean isAdmin;
     /**

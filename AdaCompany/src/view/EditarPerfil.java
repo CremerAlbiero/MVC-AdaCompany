@@ -13,10 +13,7 @@ import model.Funcionario;
 import model.Usuario;
 import service.LoginService;
 
-/**
- *
- * @author CremerAlbiero
- */
+
 public class EditarPerfil extends javax.swing.JFrame {
 	private static final long serialVersionUID = 1L;
 	private LoginService loginService = LoginService.getInstance();

@@ -14,10 +14,6 @@ import javax.swing.JOptionPane;
 import model.Servico;
 import model.enums.TipoServico;
 
-/**
- *
- * @author Raphael
- */
 public class GerenciarServicos extends javax.swing.JFrame {
 
     /**

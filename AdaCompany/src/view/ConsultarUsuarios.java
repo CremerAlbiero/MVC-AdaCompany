@@ -14,10 +14,7 @@ import model.Cliente;
 import model.Funcionario;
 import model.Usuario;
 
-/**
- *
- * @author CremerAlbiero
- */
+
 public class ConsultarUsuarios extends javax.swing.JFrame {
 
     /**

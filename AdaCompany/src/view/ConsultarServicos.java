@@ -12,10 +12,6 @@ import javax.swing.JOptionPane;
 import javax.swing.table.DefaultTableModel;
 import model.Servico;
 
-/**
- *
- * @author Raphael
- */
 public class ConsultarServicos extends javax.swing.JFrame {
 
     /**

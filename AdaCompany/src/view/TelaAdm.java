@@ -6,6 +6,8 @@ package view;
 
 import java.awt.BorderLayout;
 import java.awt.Color;
+import javax.swing.JFrame;
+import javax.swing.JOptionPane;
 
 import service.LoginService;
 
@@ -28,6 +30,8 @@ public class TelaAdm extends javax.swing.JFrame {
 
         jPanelTelaAdm = new javax.swing.JPanel();
         jLabelLogotipo = new javax.swing.JLabel();
+        jButtonLogout = new javax.swing.JButton();
+        jLabelNomeUsuarioLogado = new javax.swing.JLabel();
         jMenuBarAdministracao = new javax.swing.JMenuBar();
         jMenuGerenciarServicos = new javax.swing.JMenu();
         jMenuItemEditarServico = new javax.swing.JMenuItem();
@@ -50,14 +54,34 @@ public class TelaAdm extends javax.swing.JFrame {
         jLabelLogotipo.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagens/logotipo.png"))); // NOI18N
         jLabelLogotipo.setHorizontalTextPosition(javax.swing.SwingConstants.CENTER);
 
+        jButtonLogout.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        jButtonLogout.setText("Logout");
+        jButtonLogout.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jButtonLogoutActionPerformed(evt);
+            }
+        });
+
+        jLabelNomeUsuarioLogado.setFont(new java.awt.Font("Calibri", 0, 14)); // NOI18N
+        jLabelNomeUsuarioLogado.setForeground(new java.awt.Color(255, 255, 255));
+        jLabelNomeUsuarioLogado.setHorizontalAlignment(javax.swing.SwingConstants.RIGHT);
+        jLabelNomeUsuarioLogado.setHorizontalTextPosition(javax.swing.SwingConstants.RIGHT);
+
         javax.swing.GroupLayout jPanelTelaAdmLayout = new javax.swing.GroupLayout(jPanelTelaAdm);
         jPanelTelaAdm.setLayout(jPanelTelaAdmLayout);
         jPanelTelaAdmLayout.setHorizontalGroup(
             jPanelTelaAdmLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanelTelaAdmLayout.createSequentialGroup()
-                .addGap(266, 266, 266)
-                .addComponent(jLabelLogotipo, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addGap(232, 232, 232))
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanelTelaAdmLayout.createSequentialGroup()
+                .addGroup(jPanelTelaAdmLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                    .addGroup(jPanelTelaAdmLayout.createSequentialGroup()
+                        .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addComponent(jLabelNomeUsuarioLogado, javax.swing.GroupLayout.PREFERRED_SIZE, 155, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGroup(jPanelTelaAdmLayout.createSequentialGroup()
+                        .addGap(266, 266, 266)
+                        .addComponent(jLabelLogotipo, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 167, Short.MAX_VALUE)
+                        .addComponent(jButtonLogout)))
+                .addGap(24, 24, 24))
         );
         jPanelTelaAdmLayout.setVerticalGroup(
             jPanelTelaAdmLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -65,7 +89,15 @@ public class TelaAdm extends javax.swing.JFrame {
                 .addGap(67, 67, 67)
                 .addComponent(jLabelLogotipo, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addGap(253, 253, 253))
+            .addGroup(jPanelTelaAdmLayout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(jLabelNomeUsuarioLogado, javax.swing.GroupLayout.PREFERRED_SIZE, 33, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(7, 7, 7)
+                .addComponent(jButtonLogout)
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
+
+        jLabelNomeUsuarioLogado.setText("User: " + loginService.getUsuarioLogado().getEmail());
 
         getContentPane().add(jPanelTelaAdm, java.awt.BorderLayout.CENTER);
 
@@ -194,6 +226,16 @@ public class TelaAdm extends javax.swing.JFrame {
         telaCadastroOrc.setVisible(true);
     }//GEN-LAST:event_jMenuItemGerarOrcActionPerformed
 
+    private void jButtonLogoutActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButtonLogoutActionPerformed
+        int resposta = JOptionPane.showConfirmDialog(rootPane, "Deseja fazer logout?");
+        if (resposta == JOptionPane.YES_OPTION) {
+            loginService.logout();
+            System.exit(0);
+        } else {
+            JOptionPane.showMessageDialog(rootPane, "Ação Cancelada.", "Logout", JOptionPane.INFORMATION_MESSAGE);
+        }
+    }//GEN-LAST:event_jButtonLogoutActionPerformed
+
     /**
      * @param args the command line arguments
      */
@@ -230,7 +272,9 @@ public class TelaAdm extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton jButtonLogout;
     private javax.swing.JLabel jLabelLogotipo;
+    private javax.swing.JLabel jLabelNomeUsuarioLogado;
     private javax.swing.JMenuBar jMenuBarAdministracao;
     private javax.swing.JMenu jMenuGerenciarServicos;
     private javax.swing.JMenuItem jMenuItemCadastrarUsuario;

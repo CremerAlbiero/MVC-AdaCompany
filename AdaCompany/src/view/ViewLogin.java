@@ -9,10 +9,6 @@ import javax.swing.JOptionPane;
 import controller.LoginController;
 import dao.exceptions.ExceptionDAO;
 
-/**
- *
- * @author Raphael
- */
 public class ViewLogin extends javax.swing.JFrame {
 
     /**

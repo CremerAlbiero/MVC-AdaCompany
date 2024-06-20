@@ -10,15 +10,12 @@ import controller.OrcamentoController;
 import controller.ServicoController;
 import dao.exceptions.ExceptionDAO;
 import model.Cliente;
+import model.Funcionario;
 import model.Servico;
 import model.Usuario;
 import model.enums.TipoServico;
 import service.LoginService;
 
-/**
- *
- * @author CremerAlbiero
- */
 public class CadastroOrcamento extends javax.swing.JFrame {
 	private LoginService loginService = LoginService.getInstance();
 
@@ -266,6 +263,9 @@ public class CadastroOrcamento extends javax.swing.JFrame {
             String tipo = (String) jComboBoxTipoServ.getSelectedItem();
             String descricao = jTextAreaDescricao.getText();
             Usuario user = loginService.getUsuarioLogado(); //view não tem responsabilidade sobre o tipo de user logado.
+            if (user instanceof Funcionario) {
+                user.setID(13); //ID padrão da administração na tabela clientes.
+            }
             boolean sucesso;
             try {
                     sucesso = controller.gerarOrcamento(user, tipo, descricao);
