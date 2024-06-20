@@ -8,6 +8,7 @@ import javax.swing.JOptionPane;
 
 import controller.OrcamentoController;
 import controller.ServicoController;
+import dao.exceptions.ExceptionDAO;
 import model.Cliente;
 import model.Servico;
 import model.Usuario;
@@ -99,7 +100,12 @@ public class CadastroOrcamento extends javax.swing.JFrame {
         jComboBoxTipoServ.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Adaptação de Site", "Desenvolvimento de Site", "Consultoria" }));
         jComboBoxTipoServ.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jComboBoxTipoServActionPerformed(evt);
+                try {
+					jComboBoxTipoServActionPerformed(evt);
+				} catch (ExceptionDAO e) {
+					// TODO Auto-generated catch block
+					e.printStackTrace();
+				}
             }
         });
 
@@ -261,7 +267,6 @@ public class CadastroOrcamento extends javax.swing.JFrame {
             String descricao = jTextAreaDescricao.getText();
             Usuario user = loginService.getUsuarioLogado(); //view não tem responsabilidade sobre o tipo de user logado.
             boolean sucesso;
-
             try {
                     sucesso = controller.gerarOrcamento(user, tipo, descricao);
 
@@ -270,6 +275,9 @@ public class CadastroOrcamento extends javax.swing.JFrame {
                             
                     }
                     else {
+                    		if (user == null) {
+                    			JOptionPane.showMessageDialog(null, "Usuário não está logado. Não foi possível encontrar.", "Erro", JOptionPane.ERROR_MESSAGE);
+                    		}
                             if (descricao.isEmpty()) {
                                     JOptionPane.showMessageDialog(null, "Informe os detalhes na descrição", "Erro", JOptionPane.ERROR_MESSAGE);
                             }
@@ -288,12 +296,12 @@ public class CadastroOrcamento extends javax.swing.JFrame {
         }
     }//GEN-LAST:event_jButtonSalvarActionPerformed
 
-    private void jComboBoxTipoServActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jComboBoxTipoServActionPerformed
+    private void jComboBoxTipoServActionPerformed(java.awt.event.ActionEvent evt) throws ExceptionDAO {//GEN-FIRST:event_jComboBoxTipoServActionPerformed
         OrcamentoController controller = new OrcamentoController();
         String tipo = (String) jComboBoxTipoServ.getSelectedItem();
         TipoServico tipoServ = ServicoController.getTipoSelecionado(tipo);
         
-        Double valorServico = Servico.getValor(tipoServ);
+        Double valorServico = Servico.getValorBD(tipoServ);
         jTextFieldValorCalculado.setText(String.format("%.2f", valorServico));
 }
 //GEN-LAST:event_jComboBoxTipoServActionPerformed

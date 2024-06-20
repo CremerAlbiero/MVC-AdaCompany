@@ -36,9 +36,9 @@ public class Orcamento implements Serializable {
 		this.emailVendedor = emailVendedor;
 	}
 
-	public Orcamento(Usuario usuario, TipoServico tipo, String descricao) {
+	public Orcamento(Usuario usuario, TipoServico tipo, String descricao) throws ExceptionDAO {
 		this.usuario = usuario;
-		this.valor = Servico.getValor(tipo);
+		this.valor = Servico.getValorBD(tipo);
 		this.tipoServico = tipo;
 		this.descricao = descricao;
 		this.status = StatusOrcamento.ANALISE;

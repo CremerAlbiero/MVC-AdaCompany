@@ -267,7 +267,7 @@ public class GerenciarServicos extends javax.swing.JFrame {
             ServicoController controller = new ServicoController();
             String tipoServ = jComboBoxTipoServ.getSelectedItem().toString();
             Servico serv = controller.consultaServico(tipoServ);
-            jTextFieldValorAtual.setText(Double.toString(serv.getValorPadrao()));
+            jTextFieldValorAtual.setText(Double.toString(serv.getValor()));
         } catch (ExceptionDAO ex) {
             JOptionPane.showMessageDialog(null, "Erro na consulta do tipo de serviço: " + ex.getMessage(), "Erro", JOptionPane.ERROR_MESSAGE);
         }

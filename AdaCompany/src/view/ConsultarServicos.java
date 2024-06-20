@@ -173,7 +173,7 @@ public class ConsultarServicos extends javax.swing.JFrame {
         try {
             ArrayList<Servico> servicos = controller.visualizarServicos(input);
             for(Servico serv : servicos) {
-                tableModel.addRow(new Object[]{serv.getNome(), serv.getValorPadrao(), serv.getTipo().toString()});
+                tableModel.addRow(new Object[]{serv.getNome(), serv.getValor(), serv.getTipo().toString()});
             }
         } catch(ExceptionDAO | SQLException e) {
             JOptionPane.showMessageDialog(null, "Erro na consulta: " + e.getMessage());

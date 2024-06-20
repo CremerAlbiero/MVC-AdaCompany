@@ -16,22 +16,22 @@ public class Servico implements Serializable {
 	private TipoServico tipo;
 	private String nome;
 	private Double valor;
-	
+
 	public Servico(TipoServico tipo, String nome, Double valor) {
 		this.tipo = tipo;
 		this.nome = nome;
 		this.valor = valor;
 	}
-        
-    public static Servico consultaServico(String tipoServ) throws ExceptionDAO {
-            return new ServicoDAO().consultaServico(tipoServ);
-    }
-	
+
+	public static Servico consultaServico(String tipoServ) throws ExceptionDAO {
+		return new ServicoDAO().consultaServico(tipoServ);
+	}
+
 	public static ArrayList<Servico> visualizarServicos(String input) throws ExceptionDAO, SQLException {
 		return new ServicoDAO().visualizarServicos(input);
 	}
-	
-	//======== getters setters =======================
+
+	// ======== getters setters =======================
 
 	public TipoServico getTipo() {
 		return tipo;
@@ -49,21 +49,21 @@ public class Servico implements Serializable {
 		this.nome = nome;
 	}
 
-	public static Double getValor(TipoServico tipo) {
+	public static Double getValorBD(TipoServico tipo) throws ExceptionDAO {
 		if (tipo.equals(TipoServico.ADAPTACAO))
-			return 5000.00;
+			return new ServicoDAO().consultaServico("ADAPTACAO").getValor();
 		else if (tipo.equals(TipoServico.DESENVOLVIMENTO))
-			return 7000.00;
+			return new ServicoDAO().consultaServico("DESENVOLVIMENTO").getValor();
 		else
-			return 4000.00;
+			return new ServicoDAO().consultaServico("CONSULTORIA").getValor();
 	}
-        
-        public Double getValorPadrao() {
-            return this.valor;
-        }
+
+	public Double getValor() {
+		return this.valor;
+	}
 
 	public void setValor(Double valor) {
 		this.valor = valor;
 	}
-	
+
 }

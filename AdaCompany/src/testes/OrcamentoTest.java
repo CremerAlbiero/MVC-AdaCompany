@@ -8,6 +8,7 @@ import java.io.IOException;
 import org.junit.jupiter.api.Test;
 
 import PersitenciaDados.Serializador;
+import dao.exceptions.ExceptionDAO;
 import model.Cliente;
 import model.Orcamento;
 import model.enums.StatusOrcamento;
@@ -16,7 +17,7 @@ import model.enums.TipoServico;
 class OrcamentoTest {
 
     @Test
-    void testSerializacaoOrcamento() {
+    void testSerializacaoOrcamento() throws ExceptionDAO {
         try {
             // criando cliente teste para orcamento
             Cliente cliente = new Cliente("CNPJ-2323", "Cliente Teste", 1, "cliente@teste.com", "senha123", "123456789");
