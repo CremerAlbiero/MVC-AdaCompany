@@ -326,7 +326,7 @@ public class TelaCadastroUsuarios extends javax.swing.JFrame {
         String CNPJ = jFormattedTextCNPJ.getText().replaceAll("[^0-9]", "");
         String nome = jTextFieldNome.getText();
         Integer ID = 1;
-        String email = jTextFieldEmail.getText();
+        String email = jTextFieldEmail.getText().replaceAll("(?m)^\\s+|\\h+$", "");
         String senha = jPasswordField.getText();
         String telefone = jFormattedTextFieldTelefone.getText().replaceAll("[^\\d]", "");
         String endereco = jTextFieldEndereco.getText();
